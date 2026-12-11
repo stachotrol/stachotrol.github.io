@@ -233,6 +233,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <footer><div class="wrap"><span>© 2026 Stanisław Wnęk</span><span data-t="foot">Operator kamery i montażysta</span></div></footer>
 
 <script>
+/* Start zawsze od góry: bez przywracania pozycji i bez #kotwicy w adresie */
+(()=>{
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  const hadHash=!!location.hash;
+  if(hadHash)history.replaceState(null,'',location.pathname+location.search);
+  const top=()=>window.scrollTo({top:0,left:0,behavior:'instant'});
+  top();
+  addEventListener('load',()=>{if(hadHash)top()},{once:true});
+  addEventListener('pageshow',e=>{if(e.persisted)top()});
+  const rm=matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]');if(!a)return;
+    const id=decodeURIComponent(a.getAttribute('href').slice(1));
+    const t=id&&id!=='top'?document.getElementById(id):null;
+    if(id&&id!=='top'&&!t)return;
+    e.preventDefault();
+    const behavior=rm.matches?'auto':'smooth';
+    if(t){t.scrollIntoView({behavior});if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}
+    else window.scrollTo({top:0,behavior});
+  });
+})();
 {
 const T={
 pl:{nAbout:"O mnie",aTitle:"O mnie",aLead:"Zaczynałem jako asystent operatora przy produkcjach teledysków. Dziś realizuję zdjęcia i montaż relacji z koncertów i festiwali, materiałów making-of z planów reklamowych, podcastów oraz transmisji na żywo.",aMore:"Specjalizuję się w krótkich formach pionowych: dynamicznych materiałach, które przyciągają uwagę od pierwszej sekundy. Podczas transmisji na żywo odpowiadam również za realizację obrazu.",f1k:"W branży od",f2k:"Strefa Chwały",f2v:"6 edycji",f3k:"Języki",nWork:"Projekty",nServices:"Usługi",nExp:"Doświadczenie",nContact:"Kontakt",role:"Operator kamery · Montażysta · Realizator",intro:"Tworzę obrazy, które opowiadają historie — od pierwszego kadru po finalny montaż, łącząc kreatywne spojrzenie z dbałością o każdy detal.",ctaWork:"Zobacz projekty",ctaContact:"Napisz do mnie",moreTxt:"Więcej realizacji na moim Instagramie.",sTitle:"Zakres usług",sLead:"Od 2021 roku pracuję jako freelancer. Realizuję projekty kompleksowo, od zdjęć na planie po finalny montaż, lub dołączam do ekipy produkcyjnej na wybranym etapie.",eTitle:"Doświadczenie",cTitle:"Porozmawiajmy o Twoim projekcie.",copy:"Kopiuj adres",copied:"Skopiowano",phone:"Telefon",base:"Lokalizacja",baseVal:"Nowy Sącz, Polska",foot:"Operator kamery i montażysta",see:"Zobacz ↗",prev:"Poprzedni",next:"Następny",now:"obecnie"},
