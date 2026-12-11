@@ -137,8 +137,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <a href="#kontakt" data-t="nContact">Kontakt</a>
 </div>
 <div class="lang" role="group" aria-label="Język / Language">
-<button type="button" id="lang-pl" data-l="pl" aria-pressed="true">PL</button>
-<button type="button" id="lang-en" data-l="en" aria-pressed="false">EN</button>
+<button type="button" id="lang-pl" data-l="pl" data-umami-event="jezyk" data-umami-event-wersja="pl" aria-pressed="true">PL</button>
+<button type="button" id="lang-en" data-l="en" data-umami-event="jezyk" data-umami-event-wersja="en" aria-pressed="false">EN</button>
 </div>
 </div></nav>
 
@@ -148,8 +148,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <p class="role" data-t="role">Operator kamery · Montażysta · Realizator</p>
 <p class="intro" data-t="intro">Tworzę obrazy, które opowiadają historie — od pierwszego kadru po finalny montaż, łącząc kreatywne spojrzenie z dbałością o każdy detal.</p>
 <div class="cta">
-<a class="btn main" href="#projekty" data-t="ctaWork">Zobacz projekty</a>
-<a class="btn" href="#kontakt" data-t="ctaContact">Napisz do mnie</a>
+<a class="btn main" href="#projekty" data-umami-event="cta-projekty" data-t="ctaWork">Zobacz projekty</a>
+<a class="btn" href="#kontakt" data-umami-event="cta-kontakt" data-t="ctaContact">Napisz do mnie</a>
 </div>
 </div>
 </header>
@@ -160,7 +160,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <div class="wrap more">
 <span data-t="moreTxt">Więcej realizacji na moim Instagramie.</span>
 <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-<a href="https://www.instagram.com/stachuwnek/" target="_blank" rel="noopener">@stachuwnek ↗</a>
+<a href="https://www.instagram.com/stachuwnek/" target="_blank" rel="noopener" data-umami-event="instagram" data-umami-event-miejsce="projekty">@stachuwnek ↗</a>
 <div class="stripnav"><button type="button" id="prev" aria-label="Poprzedni">←</button><button type="button" id="next" aria-label="Następny">→</button></div>
 </div>
 </div>
@@ -196,11 +196,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 <section id="kontakt" class="wrap band contact">
 <h2 data-t="cTitle">Porozmawiajmy o Twoim projekcie.</h2>
-<a class="mail" href="mailto:stachu.wnek@gmail.com">stachu.wnek@gmail.com</a>
+<a class="mail" href="mailto:stachu.wnek@gmail.com" data-umami-event="kontakt-mail">stachu.wnek@gmail.com</a>
 <div class="crow">
-<button type="button" class="copy" id="copy" data-t="copy">Kopiuj adres</button>
-<div><small data-t="phone">Telefon</small><a href="tel:+48607227795">+48 607 227 795</a></div>
-<div><small>Instagram</small><a href="https://www.instagram.com/stachuwnek/" target="_blank" rel="noopener">@stachuwnek</a></div>
+<button type="button" class="copy" id="copy" data-umami-event="kontakt-kopiuj-mail" data-t="copy">Kopiuj adres</button>
+<div><small data-t="phone">Telefon</small><a href="tel:+48607227795" data-umami-event="kontakt-telefon">+48 607 227 795</a></div>
+<div><small>Instagram</small><a href="https://www.instagram.com/stachuwnek/" target="_blank" rel="noopener" data-umami-event="instagram" data-umami-event-miejsce="kontakt">@stachuwnek</a></div>
 <div><small data-t="base">Lokalizacja</small><span style="font-size:18px;font-weight:600" data-t="baseVal">Nowy Sącz, Polska</span></div>
 </div>
 </section>
@@ -248,7 +248,7 @@ function render(l){
 const t=T[l];
 document.documentElement.lang=l;
 document.querySelectorAll("[data-t]").forEach(e=>{const v=t[e.dataset.t];if(v)e.textContent=v});
-const card=(p,c)=>`<a class="frame"${c?' aria-hidden="true" tabindex="-1"':''} style="--z:${p.z||1}" href="https://www.instagram.com/${p.u}/${p.id}/" target="_blank" rel="noopener"><img src="img/${p.id}.jpg" alt="${esc(p.t[l])}" loading="lazy" width="540" height="960"><span class="go">${t.see}</span><div class="cap"><h3>${esc(p.t[l])}</h3><p>${esc(p.c[l])}</p><p class="who">${esc(p.r[l])} · ${p.y}</p></div></a>`;
+const card=(p,c)=>`<a class="frame"${c?' aria-hidden="true" tabindex="-1"':''} style="--z:${p.z||1}" href="https://www.instagram.com/${p.u}/${p.id}/" target="_blank" rel="noopener" data-umami-event="projekt" data-umami-event-nazwa="${esc(p.t.pl)}"><img src="img/${p.id}.jpg" alt="${esc(p.t[l])}" loading="lazy" width="540" height="960"><span class="go">${t.see}</span><div class="cap"><h3>${esc(p.t[l])}</h3><p>${esc(p.c[l])}</p><p class="who">${esc(p.r[l])} · ${p.y}</p></div></a>`;
 fr.innerHTML=[0,1,2].map(k=>P.map(p=>card(p,k)).join("")).join("");
 document.getElementById("svc").innerHTML=S.map(s=>`<div><h3>${esc(s.t[l])}</h3><p>${esc(s.d[l])}</p></div>`).join("");
 document.getElementById("tools").innerHTML=TOOLS.map(x=>`<span>${esc(x)}</span>`).join("");
