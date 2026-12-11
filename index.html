@@ -120,8 +120,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .me img{object-position:42% 0}
 .atext{gap:20px}
 .links{display:none}
-.credits li{grid-template-columns:5.5em minmax(0,1fr);gap:4px 14px}
-.credits .rl{grid-column:2}
+.credits li{grid-template-columns:minmax(0,1fr);gap:2px}
 }
 @media(max-width:480px){.svc,.facts{grid-template-columns:minmax(0,1fr)}.frame{flex-basis:62vw}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame img,.go{transition:none}}
@@ -133,7 +132,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <div class="links">
 <a href="#projekty" data-t="nWork">Projekty</a>
 <a href="#o-mnie" data-t="nAbout">O mnie</a>
-<a href="#oferta" data-t="nServices">Co robię</a>
+<a href="#oferta" data-t="nServices">Usługi</a>
 <a href="#doswiadczenie" data-t="nExp">Doświadczenie</a>
 <a href="#kontakt" data-t="nContact">Kontakt</a>
 </div>
@@ -159,7 +158,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <h2 id="h-work" class="wrap" style="font-size:0;height:0;overflow:hidden;padding:0" data-t="nWork">Projekty</h2>
 <div class="strip"><div class="frames" id="frames"></div></div>
 <div class="wrap more">
-<span data-t="moreTxt">Więcej realizacji w repostach na moim Instagramie.</span>
+<span data-t="moreTxt">Więcej realizacji na moim Instagramie.</span>
 <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
 <a href="https://www.instagram.com/stachuwnek/" target="_blank" rel="noopener">@stachuwnek ↗</a>
 <div class="stripnav"><button type="button" id="prev" aria-label="Poprzedni">←</button><button type="button" id="next" aria-label="Następny">→</button></div>
@@ -171,10 +170,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <figure class="me"><img src="img/me-onset.jpg" alt="Stanisław Wnęk z kamerą Sony na planie" width="1600" height="900" loading="lazy"></figure>
 <div class="atext">
 <div><h2 data-t="aTitle">O mnie</h2>
-<p class="lead" data-t="aLead">Zaczynałem jako asystent operatora na planach teledysków. Dziś kręcę i montuję relacje z koncertów i festiwali, backstage reklam, podcasty i streamy.</p></div>
-<div><p class="amore" data-t="aMore">Najlepiej czuję się w contencie pionowym: krótkie, dynamiczne rolki, które mają zatrzymać przewijanie. Na streamach siadam też za mikserem i realizuję obraz na żywo.</p>
+<p class="lead" data-t="aLead">Zaczynałem jako asystent operatora przy produkcjach teledysków. Dziś realizuję zdjęcia i montaż relacji z koncertów i festiwali, materiałów making-of z planów reklamowych, podcastów oraz transmisji na żywo.</p></div>
+<div><p class="amore" data-t="aMore">Specjalizuję się w krótkich formach pionowych: dynamicznych materiałach, które przyciągają uwagę od pierwszej sekundy. Podczas transmisji na żywo odpowiadam również za realizację obrazu.</p>
 <dl class="facts">
-<div><dt data-t="f1k">Na planie od</dt><dd>2021</dd></div>
+<div><dt data-t="f1k">W branży od</dt><dd>2021</dd></div>
 <div><dt data-t="f2k">Strefa Chwały</dt><dd data-t="f2v">6 edycji</dd></div>
 <div><dt data-t="f3k">Języki</dt><dd>PL · EN · IT</dd></div>
 </dl></div>
@@ -182,9 +181,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 </section>
 
 <section id="oferta" class="wrap band sec">
-<h2 data-t="sTitle">Co robię</h2>
+<h2 data-t="sTitle">Zakres usług</h2>
 <div>
-<p class="lead" data-t="sLead">Pracuję jako freelancer od 2021 roku. Mogę przejąć całą realizację, od zdjęć na planie po gotową rolkę, albo dołączyć do ekipy na jedno zadanie.</p>
+<p class="lead" data-t="sLead">Od 2021 roku pracuję jako freelancer. Realizuję projekty kompleksowo, od zdjęć na planie po finalny montaż, lub dołączam do ekipy produkcyjnej na wybranym etapie.</p>
 <div class="svc" id="svc"></div>
 <div class="tools" id="tools"></div>
 </div>
@@ -196,13 +195,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 </section>
 
 <section id="kontakt" class="wrap band contact">
-<h2 data-t="cTitle">Zróbmy coś razem.</h2>
+<h2 data-t="cTitle">Porozmawiajmy o Twoim projekcie.</h2>
 <a class="mail" href="mailto:stachu.wnek@gmail.com">stachu.wnek@gmail.com</a>
 <div class="crow">
 <button type="button" class="copy" id="copy" data-t="copy">Kopiuj adres</button>
 <div><small data-t="phone">Telefon</small><a href="tel:+48607227795">+48 607 227 795</a></div>
 <div><small>Instagram</small><a href="https://www.instagram.com/stachuwnek/" target="_blank" rel="noopener">@stachuwnek</a></div>
-<div><small data-t="base">Baza</small><span style="font-size:18px;font-weight:600" data-t="baseVal">Nowy Sącz, Polska</span></div>
+<div><small data-t="base">Lokalizacja</small><span style="font-size:18px;font-weight:600" data-t="baseVal">Nowy Sącz, Polska</span></div>
 </div>
 </section>
 
@@ -211,37 +210,37 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <script>
 {
 const T={
-pl:{nAbout:"O mnie",aTitle:"O mnie",aLead:"Zaczynałem jako asystent operatora na planach teledysków. Dziś kręcę i montuję relacje z koncertów i festiwali, backstage reklam, podcasty i streamy.",aMore:"Najlepiej czuję się w contencie pionowym: krótkie, dynamiczne rolki, które mają zatrzymać przewijanie. Na streamach siadam też za mikserem i realizuję obraz na żywo.",f1k:"Na planie od",f2k:"Strefa Chwały",f2v:"6 edycji",f3k:"Języki",nWork:"Projekty",nServices:"Co robię",nExp:"Doświadczenie",nContact:"Kontakt",role:"Operator kamery · Montażysta · Realizator",intro:"Tworzę obrazy, które opowiadają historie — od pierwszego kadru po finalny montaż, łącząc kreatywne spojrzenie z dbałością o każdy detal.",ctaWork:"Zobacz projekty",ctaContact:"Napisz do mnie",moreTxt:"Więcej realizacji w repostach na moim Instagramie.",sTitle:"Co robię",sLead:"Pracuję jako freelancer od 2021 roku. Mogę przejąć całą realizację, od zdjęć na planie po gotową rolkę, albo dołączyć do ekipy na jedno zadanie.",eTitle:"Doświadczenie",cTitle:"Zróbmy coś razem.",copy:"Kopiuj adres",copied:"Skopiowano",phone:"Telefon",base:"Baza",baseVal:"Nowy Sącz, Polska",foot:"Operator kamery i montażysta",see:"Zobacz ↗",prev:"Poprzedni",next:"Następny",now:"obecnie"},
-en:{nAbout:"About",aTitle:"About me",aLead:"I started as a camera assistant on music video sets. Today I shoot and edit concert and festival coverage, behind-the-scenes from commercials, podcasts and live streams.",aMore:"Vertical content is where I feel most at home: short, punchy reels made to stop the scroll. On live streams I also sit at the switcher and direct the picture.",f1k:"On set since",f2k:"Strefa Chwały",f2v:"6 editions",f3k:"Languages",nWork:"Work",nServices:"Services",nExp:"Experience",nContact:"Contact",role:"Camera Operator · Video Editor · Live Director",intro:"I create images that tell stories, from the first frame to the final cut, combining a creative eye with care for every detail.",ctaWork:"See my work",ctaContact:"Get in touch",moreTxt:"More of my work is in the reposts on my Instagram.",sTitle:"What I do",sLead:"Freelancing since 2021. I can take a project from the shoot all the way to the finished reel, or join your crew for a single role.",eTitle:"Experience",cTitle:"Let’s make something.",copy:"Copy address",copied:"Copied",phone:"Phone",base:"Based in",baseVal:"Nowy Sącz, Poland",foot:"Camera operator and video editor",see:"Watch ↗",prev:"Previous",next:"Next",now:"present"}
+pl:{nAbout:"O mnie",aTitle:"O mnie",aLead:"Zaczynałem jako asystent operatora przy produkcjach teledysków. Dziś realizuję zdjęcia i montaż relacji z koncertów i festiwali, materiałów making-of z planów reklamowych, podcastów oraz transmisji na żywo.",aMore:"Specjalizuję się w krótkich formach pionowych: dynamicznych materiałach, które przyciągają uwagę od pierwszej sekundy. Podczas transmisji na żywo odpowiadam również za realizację obrazu.",f1k:"W branży od",f2k:"Strefa Chwały",f2v:"6 edycji",f3k:"Języki",nWork:"Projekty",nServices:"Usługi",nExp:"Doświadczenie",nContact:"Kontakt",role:"Operator kamery · Montażysta · Realizator",intro:"Tworzę obrazy, które opowiadają historie — od pierwszego kadru po finalny montaż, łącząc kreatywne spojrzenie z dbałością o każdy detal.",ctaWork:"Zobacz projekty",ctaContact:"Napisz do mnie",moreTxt:"Więcej realizacji na moim Instagramie.",sTitle:"Zakres usług",sLead:"Od 2021 roku pracuję jako freelancer. Realizuję projekty kompleksowo, od zdjęć na planie po finalny montaż, lub dołączam do ekipy produkcyjnej na wybranym etapie.",eTitle:"Doświadczenie",cTitle:"Porozmawiajmy o Twoim projekcie.",copy:"Kopiuj adres",copied:"Skopiowano",phone:"Telefon",base:"Lokalizacja",baseVal:"Nowy Sącz, Polska",foot:"Operator kamery i montażysta",see:"Zobacz ↗",prev:"Poprzedni",next:"Następny",now:"obecnie"},
+en:{nAbout:"About",aTitle:"About me",aLead:"I started as a camera assistant on music video productions. Today I shoot and edit concert and festival coverage, making-of films from commercial shoots, podcasts and live broadcasts.",aMore:"I specialise in short-form vertical video: dynamic content that captures attention from the very first second. On live broadcasts I also handle vision mixing.",f1k:"In the industry since",f2k:"Strefa Chwały",f2v:"6 editions",f3k:"Languages",nWork:"Work",nServices:"Services",nExp:"Experience",nContact:"Contact",role:"Camera Operator · Video Editor · Live Director",intro:"I create images that tell stories, from the first frame to the final cut, combining a creative eye with care for every detail.",ctaWork:"See my work",ctaContact:"Get in touch",moreTxt:"More of my work on Instagram.",sTitle:"Services",sLead:"Freelancing since 2021. I deliver projects end to end, from the shoot to the final edit, or join production crews for a specific stage.",eTitle:"Experience",cTitle:"Let’s talk about your project.",copy:"Copy address",copied:"Copied",phone:"Phone",base:"Location",baseVal:"Nowy Sącz, Poland",foot:"Camera operator and video editor",see:"Watch ↗",prev:"Previous",next:"Next",now:"present"}
 };
 const P=[
-{id:"Df0Izd8Nl4q",u:"p",t:{pl:"Doda w Tauron Arenie",en:"Doda at Tauron Arena"},c:{pl:"Relacja z eventu · CMA AV Event Support",en:"Event recap · CMA AV Event Support"},r:{pl:"Zdjęcia i montaż",en:"Camera & edit"},y:2026},
-{id:"DeJxCT8sVPN",u:"p",t:{pl:"Afterparty w Klubie Maska",en:"Afterparty at Klub Maska"},c:{pl:"Relacja · ZEA Party Events",en:"Event recap · ZEA Party Events"},r:{pl:"Zdjęcia i montaż",en:"Camera & edit"},y:2026},
-{id:"DXpBHL4CBwG",u:"p",t:{pl:"FAZA 2026",en:"FAZA 2026"},c:{pl:"Aftermovie festiwalu · Festiwal FAZA",en:"Festival aftermovie · FAZA Festival"},r:{pl:"Zdjęcia i montaż",en:"Camera & edit"},y:2026,z:1.85},
-{id:"De1zsjbsT5n",u:"p",t:{pl:"„Romantyczność. Zgliszcza”",en:"“Romantyczność. Zgliszcza”"},c:{pl:"Premiera monodramu · Teatr Klasyki Polskiej",en:"Stage premiere · Teatr Klasyki Polskiej"},r:{pl:"Montaż",en:"Edit"},y:2026},
-{id:"DVvVkPRCv1U",u:"reel",t:{pl:"Szczerze w kamperze",en:"Szczerze w kamperze"},c:{pl:"Podcast wideo",en:"Video podcast"},r:{pl:"Zdjęcia i montaż",en:"Camera & edit"},y:2026},
-{id:"DCgsooOOjfQ",u:"p",t:{pl:"Strefa Młodych, Sosnowiec",en:"Strefa Młodych, Sosnowiec"},c:{pl:"Koncert · Media Visage",en:"Concert · Media Visage"},r:{pl:"Częściowo zdjęcia i montaż",en:"Part of camera & edit"},y:2024}
+{id:"Df0Izd8Nl4q",u:"p",t:{pl:"Koncert Dody, Tauron Arena Kraków",en:"Doda live, Tauron Arena Kraków"},c:{pl:"Relacja z wydarzenia dla CMA AV Event Support",en:"Event coverage for CMA AV Event Support"},r:{pl:"Zdjęcia i montaż",en:"Camera & editing"},y:2026},
+{id:"DeJxCT8sVPN",u:"p",t:{pl:"ZEA Party Events",en:"ZEA Party Events"},c:{pl:"Relacja z wydarzenia muzycznego, Nowy Sącz",en:"Music event coverage, Nowy Sącz"},r:{pl:"Zdjęcia i montaż",en:"Camera & editing"},y:2026},
+{id:"DXpBHL4CBwG",u:"p",t:{pl:"Festiwal FAZA 2026",en:"FAZA Festival 2026"},c:{pl:"Oficjalny aftermovie festiwalu",en:"Official festival aftermovie"},r:{pl:"Zdjęcia i montaż",en:"Camera & editing"},y:2026,z:1.85},
+{id:"De1zsjbsT5n",u:"p",t:{pl:"„Romantyczność. Zgliszcza”",en:"“Romantyczność. Zgliszcza”"},c:{pl:"Premiera monodramu, Teatr Klasyki Polskiej",en:"Stage premiere, Teatr Klasyki Polskiej"},r:{pl:"Montaż",en:"Editing"},y:2026},
+{id:"DVvVkPRCv1U",u:"reel",t:{pl:"Szczerze w kamperze",en:"Szczerze w kamperze"},c:{pl:"Podcast wideo",en:"Video podcast"},r:{pl:"Zdjęcia i montaż",en:"Camera & editing"},y:2026},
+{id:"DCgsooOOjfQ",u:"p",t:{pl:"Strefa Młodych 2024",en:"Strefa Młodych 2024"},c:{pl:"Relacja z koncertu dla Media Visage, Sosnowiec",en:"Concert coverage for Media Visage, Sosnowiec"},r:{pl:"Współrealizacja: zdjęcia i montaż",en:"Co-production: camera & editing"},y:2024}
 ];
 const S=[
-{t:{pl:"Operator kamery",en:"Camera operator"},d:{pl:"Eventy, koncerty, reportaż, reklama. Kamery Sony i Blackmagic.",en:"Events, concerts, documentary-style coverage, commercials. Sony and Blackmagic cameras."}},
-{t:{pl:"Montaż",en:"Editing"},d:{pl:"Rolki i content pionowy, aftermovie, reportaże, podcasty.",en:"Reels and vertical content, aftermovies, recaps, podcasts."}},
-{t:{pl:"Realizacja live",en:"Live directing"},d:{pl:"Realizacja obrazu podczas streamów na mikserze ATEM.",en:"Vision mixing for live streams on an ATEM switcher."}},
-{t:{pl:"Backstage",en:"Behind the scenes"},d:{pl:"Kulisy teledysków, planów reklamowych i wydarzeń.",en:"Behind-the-scenes films from music videos, commercial shoots and events."}}
+{t:{pl:"Operator kamery",en:"Camera operator"},d:{pl:"Wydarzenia, koncerty, reportaż i reklama. Praca na kamerach Sony i Blackmagic.",en:"Events, concerts, documentary and commercial work. Sony and Blackmagic camera systems."}},
+{t:{pl:"Montaż",en:"Editing"},d:{pl:"Krótkie formy pionowe, aftermovie, reportaże i podcasty.",en:"Short-form vertical video, aftermovies, documentary edits and podcasts."}},
+{t:{pl:"Realizacja live",en:"Live production"},d:{pl:"Realizacja obrazu podczas transmisji na żywo z wykorzystaniem miksera ATEM.",en:"Vision mixing for live broadcasts on ATEM switchers."}},
+{t:{pl:"Making-of",en:"Making-of"},d:{pl:"Materiały zza kulis teledysków, planów reklamowych i wydarzeń.",en:"Behind-the-scenes films from music videos, commercial shoots and events."}}
 ];
 const TOOLS=["DaVinci Resolve","Final Cut Pro X","Sony","Blackmagic","ATEM"];
 const C=[
-{y:"2026–",p:{pl:"CMA",en:"CMA"},s:{pl:"Rolki reklamowe dla firmy eventowej",en:"Promo reels for an event production company"},r:{pl:"Zdjęcia i montaż",en:"Camera & edit"}},
-{y:"2026",p:{pl:"Mangusta Films",en:"Mangusta Films"},s:{pl:"Backstage z planów reklamowych",en:"Behind the scenes from commercial shoots"},r:{pl:"Operator i montażysta",en:"Camera & edit"}},
-{y:"2026",p:{pl:"Festiwal FAZA",en:"FAZA Festival"},s:{pl:"Aftermovie",en:"Aftermovie"},r:{pl:"Operator i montażysta",en:"Camera & edit"}},
-{y:"2026",p:{pl:"„Driftujemy dla Dawida”",en:"“Driftujemy dla Dawida”"},s:{pl:"Event charytatywny",en:"Charity event"},r:{pl:"Operator i montażysta",en:"Camera & edit"}},
-{y:"2021–2026",p:{pl:"Strefa Chwały",en:"Strefa Chwały festival"},s:{pl:"Streamy (2021–2026) i reportaż (2022–2025)",en:"Live streams (2021–2026) and coverage (2022–2025)"},r:{pl:"Operator streamu, operator reportażowy",en:"Stream camera, coverage camera"}},
-{y:"2025–",p:{pl:"LEDcity",en:"LEDcity"},s:{pl:"Realizacje eventów na żywo (od lipca 2025)",en:"Live event productions (since July 2025)"},r:{pl:"Operator kamery",en:"Camera operator"}},
-{y:"2025",p:{pl:"„Szczerze w kamperze – facet pod napięciem”",en:"“Szczerze w kamperze” podcast"},s:{pl:"Podcast wideo",en:"Video podcast"},r:{pl:"Operator i montażysta",en:"Camera & edit"}},
-{y:"2024–2025",p:{pl:"Strefa Młodych",en:"Strefa Młodych"},s:{pl:"Content na social media z wydarzeń",en:"Social media content from the events"},r:{pl:"Montażysta",en:"Editor"}},
-{y:"2024",p:{pl:"Sądecka Jesień Kulturalna",en:"Sądecka Jesień Kulturalna"},s:{pl:"Content na social media",en:"Social media content"},r:{pl:"Montażysta",en:"Editor"}},
-{y:"2023–2024",p:{pl:"Arkez",en:"Arkez"},s:{pl:"Backstage teledysków „Hollywood”, „Gdyby jutra miało nie być”, „Tańczyłem z diabłem”",en:"Behind the scenes of the music videos “Hollywood”, “Gdyby jutra miało nie być”, “Tańczyłem z diabłem”"},r:{pl:"Backstage",en:"BTS camera"}},
-{y:"2022",p:{pl:"ApFilms",en:"ApFilms"},s:{pl:"Agencja reklamowa, content pionowy",en:"Advertising agency, vertical content"},r:{pl:"Montażysta",en:"Editor"}},
-{y:"2021–",p:{pl:"Teledyski i RTCK",en:"Music videos and RTCK"},s:{pl:"Plany teledysków, nagrania dla wydawnictwa RTCK (2021)",en:"Music video sets, recordings for the RTCK label (2021)"},r:{pl:"Asystent operatora",en:"Camera assistant"}}
+{y:"2026–",p:{pl:"CMA AV Event Support",en:"CMA AV Event Support"},s:{pl:"Materiały promocyjne w formacie pionowym dla agencji eventowej",en:"Vertical promotional videos for an event production company"},r:{pl:"Zdjęcia i montaż",en:"Camera & editing"}},
+{y:"2026",p:{pl:"Mangusta Films",en:"Mangusta Films"},s:{pl:"Materiały making-of z planów reklamowych",en:"Making-of films from commercial shoots"},r:{pl:"Zdjęcia i montaż",en:"Camera & editing"}},
+{y:"2026",p:{pl:"Festiwal FAZA",en:"FAZA Festival"},s:{pl:"Oficjalny aftermovie festiwalu",en:"Official festival aftermovie"},r:{pl:"Zdjęcia i montaż",en:"Camera & editing"}},
+{y:"2026",p:{pl:"„Driftujemy dla Dawida”",en:"“Driftujemy dla Dawida”"},s:{pl:"Wydarzenie charytatywne",en:"Charity event"},r:{pl:"Zdjęcia i montaż",en:"Camera & editing"}},
+{y:"2021–2026",p:{pl:"Festiwal Strefa Chwały",en:"Strefa Chwały festival"},s:{pl:"Transmisje na żywo (2021–2026) i materiały reportażowe (2022–2025)",en:"Live broadcasts (2021–2026) and documentary coverage (2022–2025)"},r:{pl:"Operator kamery live, operator reportażowy",en:"Live camera operator, documentary camera operator"}},
+{y:"2025–",p:{pl:"LEDcity",en:"LEDcity"},s:{pl:"Realizacje wydarzeń na żywo (od lipca 2025)",en:"Live event productions (since July 2025)"},r:{pl:"Operator kamery",en:"Camera operator"}},
+{y:"2025",p:{pl:"„Szczerze w kamperze – facet pod napięciem”",en:"“Szczerze w kamperze” podcast"},s:{pl:"Podcast wideo",en:"Video podcast"},r:{pl:"Zdjęcia i montaż",en:"Camera & editing"}},
+{y:"2024–2025",p:{pl:"Strefa Młodych",en:"Strefa Młodych"},s:{pl:"Materiały wideo do mediów społecznościowych",en:"Social media video content"},r:{pl:"Montażysta",en:"Editor"}},
+{y:"2024",p:{pl:"Sądecka Jesień Kulturalna",en:"Sądecka Jesień Kulturalna"},s:{pl:"Materiały wideo do mediów społecznościowych",en:"Social media video content"},r:{pl:"Montażysta",en:"Editor"}},
+{y:"2023–2024",p:{pl:"Arkez",en:"Arkez"},s:{pl:"Making-of teledysków „Hollywood”, „Gdyby jutra miało nie być”, „Tańczyłem z diabłem”",en:"Making-of films for the music videos “Hollywood”, “Gdyby jutra miało nie być”, “Tańczyłem z diabłem”"},r:{pl:"Operator making-of",en:"Behind-the-scenes camera operator"}},
+{y:"2022",p:{pl:"ApFilms",en:"ApFilms"},s:{pl:"Montaż materiałów w formacie pionowym dla agencji reklamowej",en:"Vertical video editing for an advertising agency"},r:{pl:"Montażysta",en:"Editor"}},
+{y:"2021–",p:{pl:"Teledyski, RTCK",en:"Music videos, RTCK"},s:{pl:"Produkcje teledysków oraz nagrania dla wydawnictwa RTCK (2021)",en:"Music video productions and recordings for the RTCK label (2021)"},r:{pl:"Asystent operatora",en:"Camera assistant"}}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fr=document.getElementById("frames");
