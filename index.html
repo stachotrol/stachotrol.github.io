@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stanisław Wnęk</title>
+<meta name="claude:search" content="One-page portfolio of a freelance camera operator and video editor. Visitors browse a slowly rolling film-strip row of vertical video projects that they can also drag or swipe, read an about section with a wide on-set photo, a credits-style list of experience and services, and find contact details. Dark, cinematic and minimal, with a Polish and English language switch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a quiet, confident personal site; dark like a cinema before the film starts
+   IDEA a strip of 35mm film / a contact sheet: the work runs as frames between sprocket holes, experience reads like end credits
+   PICTURE six vertical 9:16 frames from real projects in one strip under the name, each one a link to the film
+   COLOUR near-black #0a0a0b, warm off-white ink, grey for secondary text, one REC red #e5322d for the live dot and hovers
+   TYPE Archivo condensed 800 for the name and headings, Inter for text
+   LAYOUT laptop: nav, name with role and intro beside it, full-width strip; phone: name, intro, strip as a swipeable row */
+:root{color-scheme:dark;--bg:#0a0a0b;--ink:#ecebe6;--mute:#8d8c88;--line:#232325;--card:#141416;--rec:#e5322d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:75%;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:60px;flex-wrap:wrap}
+.brand{font-family:Archivo,sans-serif;font-stretch:75%;font-weight:800;font-size:20px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--rec);box-shadow:0 0 0 4px color-mix(in srgb,var(--rec) 22%,transparent)}
+.links{display:flex;gap:22px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);font-size:15px}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font:600 13px Inter,sans-serif;color:var(--mute);background:none;border:0;border-radius:999px;padding:8px 12px;min-width:44px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--rec);outline-offset:3px}
+.hero{padding-block:clamp(36px,6vw,80px) clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.name{font-size:clamp(56px,10.5vw,150px);font-stretch:68%;line-height:.92;letter-spacing:-.02em}
+.role{font-size:17px;font-weight:600;margin:0 0 12px}
+.intro{color:var(--mute);margin:0 0 24px;max-width:44ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line)}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.btn.main:hover{background:#fff}
+.strip{background:#000;border-block:1px solid var(--line);padding-block:30px;position:relative}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,transparent 0 14px,#2a2a2c 14px 26px);background-size:40px 10px;background-position:var(--hx,0) 0}
+.strip::before{top:10px}.strip::after{bottom:10px}
+.frames{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;max-width:1400px;margin:0 auto;padding-inline:max(2vw,16px)}
+.frame{position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:4px;background:var(--card);text-decoration:none;color:#fff}
+.frame img{width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transition:transform .6s ease,filter .6s ease;filter:saturate(.9) brightness(.82)}
+.frame:hover img,.frame:focus-visible img{transform:scale(calc(var(--z,1)*1.04));filter:saturate(1) brightness(1)}
+.cap{position:absolute;inset:auto 0 0 0;padding:44px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+.cap h3{font-size:clamp(18px,1.6vw,22px);margin-bottom:4px}
+.cap p{margin:0;font-size:13px;color:#cfcfcb;line-height:1.4}
+.cap .who{color:#fff;font-weight:500}
+.go{position:absolute;top:10px;right:10px;font-size:13px;background:rgba(0,0,0,.55);border-radius:999px;padding:4px 10px;opacity:0;transition:opacity .3s}
+.frame:hover .go,.frame:focus-visible .go{opacity:1}
+.stripnav{display:flex;gap:8px}
+.stripnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;cursor:pointer}
+.stripnav button:hover{border-color:var(--ink)}
+.strip.run .frames{display:flex;max-width:none;margin:0;padding:0;overflow-x:auto;scroll-snap-type:none;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain;-webkit-user-select:none;user-select:none}
+.strip.run .frames::-webkit-scrollbar{display:none}
+.strip.run .frames.drag{cursor:grabbing}
+.strip.run .frame{flex:0 0 clamp(170px,17vw,240px)}
+.frame img{-webkit-user-drag:none}
+.more{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:20px;color:var(--mute);font-size:15px}
+.more a{color:var(--ink);font-weight:600}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,80px);border-top:1px solid var(--line)}
+.sec h2{font-size:clamp(34px,4.4vw,52px)}
+.lead{font-size:clamp(19px,1.7vw,22px);line-height:1.5;margin:0 0 32px;max-width:40ch}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.svc div{background:var(--bg);padding:22px}
+.svc h3{font-size:24px;margin-bottom:6px}
+.svc p{margin:0;color:var(--mute);font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.tools span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:#cfcfcb}
+.credits{list-style:none;margin:0;padding:0}
+.credits li{display:grid;grid-template-columns:7.5em minmax(0,1fr) minmax(0,.8fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.credits li:first-child{padding-top:4px}
+.yr{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prj{font-weight:600}
+.prj small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px}
+.rl{color:#cfcfcb;font-size:15px}
+.about{border-top:1px solid var(--line)}
+.me{margin:0 0 clamp(28px,4vw,56px);aspect-ratio:2.2/1;overflow:hidden;border-radius:4px;background:var(--card)}
+.me img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.atext{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.atext h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:20px}
+.atext .lead{margin:0}
+.amore{color:var(--mute);margin:0 0 28px;max-width:52ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0}
+.facts div{background:var(--bg);padding:18px 20px}
+.facts dt{color:var(--mute);font-size:13px}
+.facts dd{margin:4px 0 0;font-family:Archivo,sans-serif;font-stretch:75%;font-weight:800;font-size:clamp(24px,2.4vw,32px);line-height:1.1;white-space:nowrap}
+.contact{border-top:1px solid var(--line)}
+.contact h2{font-size:clamp(44px,8vw,110px);font-stretch:68%;margin-bottom:28px}
+.mail{font-family:Archivo,sans-serif;font-stretch:80%;font-weight:700;font-size:clamp(24px,4vw,46px);text-decoration:none;overflow-wrap:anywhere;border-bottom:2px solid var(--rec)}
+.mail:hover{color:#fff}
+.crow{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:32px;align-items:center}
+.crow div{display:flex;flex-direction:column}
+.crow small{color:var(--mute);font-size:13px}
+.crow a{font-size:18px;font-weight:600;text-decoration:none;white-space:nowrap}
+.crow a:hover{color:var(--rec)}
+.copy{font:600 14px Inter,sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
+.copy:hover{border-color:var(--ink)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:28px}
+@media(max-width:1000px){
+.frames{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}
+.frames::-webkit-scrollbar{display:none}
+.frame{flex:0 0 clamp(190px,34vw,260px);scroll-snap-align:start}
+.go{opacity:1}
+}
+@media(max-width:760px){
+.hero{grid-template-columns:minmax(0,1fr);align-items:start}
+.sec,.atext{grid-template-columns:minmax(0,1fr)}
+.me{aspect-ratio:4/3}
+.me img{object-position:42% 0}
+.atext{gap:20px}
+.links{display:none}
+.credits li{grid-template-columns:5.5em minmax(0,1fr);gap:4px 14px}
+.credits .rl{grid-column:2}
+}
+@media(max-width:480px){.svc,.facts{grid-template-columns:minmax(0,1fr)}.frame{flex-basis:62vw}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame img,.go{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>Stanisław Wnęk</a>
+<div class="links">
+<a href="#projekty" data-t="nWork">Projekty</a>
+<a href="#o-mnie" data-t="nAbout">O mnie</a>
+<a href="#oferta" data-t="nServices">Co robię</a>
+<a href="#doswiadczenie" data-t="nExp">Doświadczenie</a>
+<a href="#kontakt" data-t="nContact">Kontakt</a>
+</div>
+<div class="lang" role="group" aria-label="Język / Language">
+<button type="button" id="lang-pl" data-l="pl" aria-pressed="true">PL</button>
+<button type="button" id="lang-en" data-l="en" aria-pressed="false">EN</button>
+</div>
+</div></nav>
+
+<header id="top" class="wrap hero">
+<h1 class="name">Stanisław<br>Wnęk</h1>
+<div>
+<p class="role" data-t="role">Operator kamery · Montażysta · Realizator</p>
+<p class="intro" data-t="intro">Tworzę obrazy, które opowiadają historie — od pierwszego kadru po finalny montaż, łącząc kreatywne spojrzenie z dbałością o każdy detal.</p>
+<div class="cta">
+<a class="btn main" href="#projekty" data-t="ctaWork">Zobacz projekty</a>
+<a class="btn" href="#kontakt" data-t="ctaContact">Napisz do mnie</a>
+</div>
+</div>
+</header>
+
+<section id="projekty" aria-labelledby="h-work">
+<h2 id="h-work" class="wrap" style="font-size:0;height:0;overflow:hidden;padding:0" data-t="nWork">Projekty</h2>
+<div class="strip"><div class="frames" id="frames"></div></div>
+<div class="wrap more">
+<span data-t="moreTxt">Więcej realizacji w repostach na moim Instagramie.</span>
+<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+<a href="https://www.instagram.com/stachuwnek/" target="_blank" rel="noopener">@stachuwnek ↗</a>
+<div class="stripnav"><button type="button" id="prev" aria-label="Poprzedni">←</button><button type="button" id="next" aria-label="Następny">→</button></div>
+</div>
+</div>
+</section>
+
+<section id="o-mnie" class="wrap band about">
+<figure class="me"><img src="img/me-onset.jpg" alt="Stanisław Wnęk z kamerą Sony na planie" width="1600" height="900" loading="lazy"></figure>
+<div class="atext">
+<div><h2 data-t="aTitle">O mnie</h2>
+<p class="lead" data-t="aLead">Zaczynałem jako asystent operatora na planach teledysków. Dziś kręcę i montuję relacje z koncertów i festiwali, backstage reklam, podcasty i streamy.</p></div>
+<div><p class="amore" data-t="aMore">Najlepiej czuję się w contencie pionowym: krótkie, dynamiczne rolki, które mają zatrzymać przewijanie. Na streamach siadam też za mikserem i realizuję obraz na żywo.</p>
+<dl class="facts">
+<div><dt data-t="f1k">Na planie od</dt><dd>2021</dd></div>
+<div><dt data-t="f2k">Strefa Chwały</dt><dd data-t="f2v">6 edycji</dd></div>
+<div><dt data-t="f3k">Języki</dt><dd>PL · EN · IT</dd></div>
+</dl></div>
+</div>
+</section>
+
+<section id="oferta" class="wrap band sec">
+<h2 data-t="sTitle">Co robię</h2>
+<div>
+<p class="lead" data-t="sLead">Pracuję jako freelancer od 2021 roku. Mogę przejąć całą realizację, od zdjęć na planie po gotową rolkę, albo dołączyć do ekipy na jedno zadanie.</p>
+<div class="svc" id="svc"></div>
+<div class="tools" id="tools"></div>
+</div>
+</section>
+
+<section id="doswiadczenie" class="wrap band sec">
+<h2 data-t="eTitle">Doświadczenie</h2>
+<ul class="credits" id="credits"></ul>
+</section>
+
+<section id="kontakt" class="wrap band contact">
+<h2 data-t="cTitle">Zróbmy coś razem.</h2>
+<a class="mail" href="mailto:stachu.wnek@gmail.com">stachu.wnek@gmail.com</a>
+<div class="crow">
+<button type="button" class="copy" id="copy" data-t="copy">Kopiuj adres</button>
+<div><small data-t="phone">Telefon</small><a href="tel:+48607227795">+48 607 227 795</a></div>
+<div><small>Instagram</small><a href="https://www.instagram.com/stachuwnek/" target="_blank" rel="noopener">@stachuwnek</a></div>
+<div><small data-t="base">Baza</small><span style="font-size:18px;font-weight:600" data-t="baseVal">Nowy Sącz, Polska</span></div>
+</div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Stanisław Wnęk</span><span data-t="foot">Operator kamery i montażysta</span></div></footer>
+
+<script>
+{
+const T={
+pl:{nAbout:"O mnie",aTitle:"O mnie",aLead:"Zaczynałem jako asystent operatora na planach teledysków. Dziś kręcę i montuję relacje z koncertów i festiwali, backstage reklam, podcasty i streamy.",aMore:"Najlepiej czuję się w contencie pionowym: krótkie, dynamiczne rolki, które mają zatrzymać przewijanie. Na streamach siadam też za mikserem i realizuję obraz na żywo.",f1k:"Na planie od",f2k:"Strefa Chwały",f2v:"6 edycji",f3k:"Języki",nWork:"Projekty",nServices:"Co robię",nExp:"Doświadczenie",nContact:"Kontakt",role:"Operator kamery · Montażysta · Realizator",intro:"Tworzę obrazy, które opowiadają historie — od pierwszego kadru po finalny montaż, łącząc kreatywne spojrzenie z dbałością o każdy detal.",ctaWork:"Zobacz projekty",ctaContact:"Napisz do mnie",moreTxt:"Więcej realizacji w repostach na moim Instagramie.",sTitle:"Co robię",sLead:"Pracuję jako freelancer od 2021 roku. Mogę przejąć całą realizację, od zdjęć na planie po gotową rolkę, albo dołączyć do ekipy na jedno zadanie.",eTitle:"Doświadczenie",cTitle:"Zróbmy coś razem.",copy:"Kopiuj adres",copied:"Skopiowano",phone:"Telefon",base:"Baza",baseVal:"Nowy Sącz, Polska",foot:"Operator kamery i montażysta",see:"Zobacz ↗",prev:"Poprzedni",next:"Następny",now:"obecnie"},
+en:{nAbout:"About",aTitle:"About me",aLead:"I started as a camera assistant on music video sets. Today I shoot and edit concert and festival coverage, behind-the-scenes from commercials, podcasts and live streams.",aMore:"Vertical content is where I feel most at home: short, punchy reels made to stop the scroll. On live streams I also sit at the switcher and direct the picture.",f1k:"On set since",f2k:"Strefa Chwały",f2v:"6 editions",f3k:"Languages",nWork:"Work",nServices:"Services",nExp:"Experience",nContact:"Contact",role:"Camera Operator · Video Editor · Live Director",intro:"I create images that tell stories, from the first frame to the final cut, combining a creative eye with care for every detail.",ctaWork:"See my work",ctaContact:"Get in touch",moreTxt:"More of my work is in the reposts on my Instagram.",sTitle:"What I do",sLead:"Freelancing since 2021. I can take a project from the shoot all the way to the finished reel, or join your crew for a single role.",eTitle:"Experience",cTitle:"Let’s make something.",copy:"Copy address",copied:"Copied",phone:"Phone",base:"Based in",baseVal:"Nowy Sącz, Poland",foot:"Camera operator and video editor",see:"Watch ↗",prev:"Previous",next:"Next",now:"present"}
+};
+const P=[
+{id:"Df0Izd8Nl4q",u:"p",t:{pl:"Doda w Tauron Arenie",en:"Doda at Tauron Arena"},c:{pl:"Relacja z eventu · CMA AV Event Support",en:"Event recap · CMA AV Event Support"},r:{pl:"Zdjęcia i montaż",en:"Camera & edit"},y:2026},
+{id:"DeJxCT8sVPN",u:"p",t:{pl:"Afterparty w Klubie Maska",en:"Afterparty at Klub Maska"},c:{pl:"Relacja · ZEA Party Events",en:"Event recap · ZEA Party Events"},r:{pl:"Zdjęcia i montaż",en:"Camera & edit"},y:2026},
+{id:"DXpBHL4CBwG",u:"p",t:{pl:"FAZA 2026",en:"FAZA 2026"},c:{pl:"Aftermovie festiwalu · Festiwal FAZA",en:"Festival aftermovie · FAZA Festival"},r:{pl:"Zdjęcia i montaż",en:"Camera & edit"},y:2026,z:1.85},
+{id:"De1zsjbsT5n",u:"p",t:{pl:"„Romantyczność. Zgliszcza”",en:"“Romantyczność. Zgliszcza”"},c:{pl:"Premiera monodramu · Teatr Klasyki Polskiej",en:"Stage premiere · Teatr Klasyki Polskiej"},r:{pl:"Montaż",en:"Edit"},y:2026},
+{id:"DVvVkPRCv1U",u:"reel",t:{pl:"Szczerze w kamperze",en:"Szczerze w kamperze"},c:{pl:"Podcast wideo",en:"Video podcast"},r:{pl:"Zdjęcia i montaż",en:"Camera & edit"},y:2026},
+{id:"DCgsooOOjfQ",u:"p",t:{pl:"Strefa Młodych, Sosnowiec",en:"Strefa Młodych, Sosnowiec"},c:{pl:"Koncert · Media Visage",en:"Concert · Media Visage"},r:{pl:"Częściowo zdjęcia i montaż",en:"Part of camera & edit"},y:2024}
+];
+const S=[
+{t:{pl:"Operator kamery",en:"Camera operator"},d:{pl:"Eventy, koncerty, reportaż, reklama. Kamery Sony i Blackmagic.",en:"Events, concerts, documentary-style coverage, commercials. Sony and Blackmagic cameras."}},
+{t:{pl:"Montaż",en:"Editing"},d:{pl:"Rolki i content pionowy, aftermovie, reportaże, podcasty.",en:"Reels and vertical content, aftermovies, recaps, podcasts."}},
+{t:{pl:"Realizacja live",en:"Live directing"},d:{pl:"Realizacja obrazu podczas streamów na mikserze ATEM.",en:"Vision mixing for live streams on an ATEM switcher."}},
+{t:{pl:"Backstage",en:"Behind the scenes"},d:{pl:"Kulisy teledysków, planów reklamowych i wydarzeń.",en:"Behind-the-scenes films from music videos, commercial shoots and events."}}
+];
+const TOOLS=["DaVinci Resolve","Final Cut Pro X","Sony","Blackmagic","ATEM"];
+const C=[
+{y:"2026–",p:{pl:"CMA",en:"CMA"},s:{pl:"Rolki reklamowe dla firmy eventowej",en:"Promo reels for an event production company"},r:{pl:"Zdjęcia i montaż",en:"Camera & edit"}},
+{y:"2026",p:{pl:"Mangusta Films",en:"Mangusta Films"},s:{pl:"Backstage z planów reklamowych",en:"Behind the scenes from commercial shoots"},r:{pl:"Operator i montażysta",en:"Camera & edit"}},
+{y:"2026",p:{pl:"Festiwal FAZA",en:"FAZA Festival"},s:{pl:"Aftermovie",en:"Aftermovie"},r:{pl:"Operator i montażysta",en:"Camera & edit"}},
+{y:"2026",p:{pl:"„Driftujemy dla Dawida”",en:"“Driftujemy dla Dawida”"},s:{pl:"Event charytatywny",en:"Charity event"},r:{pl:"Operator i montażysta",en:"Camera & edit"}},
+{y:"2021–2026",p:{pl:"Strefa Chwały",en:"Strefa Chwały festival"},s:{pl:"Streamy (2021–2026) i reportaż (2022–2025)",en:"Live streams (2021–2026) and coverage (2022–2025)"},r:{pl:"Operator streamu, operator reportażowy",en:"Stream camera, coverage camera"}},
+{y:"2025",p:{pl:"„Szczerze w kamperze – facet pod napięciem”",en:"“Szczerze w kamperze” podcast"},s:{pl:"Podcast wideo",en:"Video podcast"},r:{pl:"Operator i montażysta",en:"Camera & edit"}},
+{y:"2024–2025",p:{pl:"Strefa Młodych",en:"Strefa Młodych"},s:{pl:"Content na social media z wydarzeń",en:"Social media content from the events"},r:{pl:"Montażysta",en:"Editor"}},
+{y:"2024",p:{pl:"Sądecka Jesień Kulturalna",en:"Sądecka Jesień Kulturalna"},s:{pl:"Content na social media",en:"Social media content"},r:{pl:"Montażysta",en:"Editor"}},
+{y:"2023–2024",p:{pl:"Arkez",en:"Arkez"},s:{pl:"Backstage teledysków „Hollywood”, „Gdyby jutra miało nie być”, „Tańczyłem z diabłem”",en:"Behind the scenes of the music videos “Hollywood”, “Gdyby jutra miało nie być”, “Tańczyłem z diabłem”"},r:{pl:"Backstage",en:"BTS camera"}},
+{y:"2022",p:{pl:"ApFilms",en:"ApFilms"},s:{pl:"Agencja reklamowa, content pionowy",en:"Advertising agency, vertical content"},r:{pl:"Montażysta",en:"Editor"}},
+{y:"2021–",p:{pl:"Teledyski i RTCK",en:"Music videos and RTCK"},s:{pl:"Plany teledysków, nagrania dla wydawnictwa RTCK (2021)",en:"Music video sets, recordings for the RTCK label (2021)"},r:{pl:"Asystent operatora",en:"Camera assistant"}}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fr=document.getElementById("frames");
+function render(l){
+const t=T[l];
+document.documentElement.lang=l;
+document.querySelectorAll("[data-t]").forEach(e=>{const v=t[e.dataset.t];if(v)e.textContent=v});
+const card=(p,c)=>`<a class="frame"${c?' aria-hidden="true" tabindex="-1"':''} style="--z:${p.z||1}" href="https://www.instagram.com/${p.u}/${p.id}/" target="_blank" rel="noopener"><img src="img/${p.id}.jpg" alt="${esc(p.t[l])}" loading="lazy" width="540" height="960"><span class="go">${t.see}</span><div class="cap"><h3>${esc(p.t[l])}</h3><p>${esc(p.c[l])}</p><p class="who">${esc(p.r[l])} · ${p.y}</p></div></a>`;
+fr.innerHTML=[0,1,2].map(k=>P.map(p=>card(p,k)).join("")).join("");
+document.getElementById("svc").innerHTML=S.map(s=>`<div><h3>${esc(s.t[l])}</h3><p>${esc(s.d[l])}</p></div>`).join("");
+document.getElementById("tools").innerHTML=TOOLS.map(x=>`<span>${esc(x)}</span>`).join("");
+document.getElementById("credits").innerHTML=C.map(c=>`<li><span class="yr">${esc(c.y.endsWith("–")?c.y+" "+t.now:c.y)}</span><span class="prj">${esc(c.p[l])}<small>${esc(c.s[l])}</small></span><span class="rl">${esc(c.r[l])}</span></li>`).join("");
+document.getElementById("prev").setAttribute("aria-label",t.prev);
+document.getElementById("next").setAttribute("aria-label",t.next);
+document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+try{localStorage.setItem("sw-lang",l)}catch(e){}
+}
+const strip=fr.parentElement;
+strip.classList.add("run");
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let pos=0,setW=0,hold=false,resumeAt=0,last=0,dragging=false,moved=false,x0=0,sl0=0;
+const measure=()=>{setW=fr.scrollWidth/3;if(!pos&&setW){pos=setW;fr.scrollLeft=pos}};
+const stripObs=new ResizeObserver(measure);stripObs.observe(fr);
+const wrap=()=>{if(!setW)return;const sl=fr.scrollLeft;let d=0;if(sl<setW*.5)d=setW;else if(sl>setW*1.5)d=-setW;if(!d)return;fr.scrollLeft=sl+d;pos=sl+d;sl0+=d};
+fr.addEventListener("scroll",()=>{wrap();strip.style.setProperty("--hx",(-(fr.scrollLeft%40))+"px")},{passive:true});
+const release=ms=>{hold=false;resumeAt=performance.now()+ms};
+fr.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hold=true});
+fr.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&!dragging)release(600)});
+fr.addEventListener("touchstart",()=>{hold=true},{passive:true});
+fr.addEventListener("touchend",()=>release(2000),{passive:true});
+fr.addEventListener("focusin",()=>{hold=true});
+fr.addEventListener("focusout",()=>release(1500));
+fr.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0)return;dragging=true;moved=false;x0=e.clientX;sl0=fr.scrollLeft});
+window.addEventListener("pointermove",e=>{if(!dragging)return;const d=e.clientX-x0;if(!moved&&Math.abs(d)>4){moved=true;fr.classList.add("drag")}if(moved)fr.scrollLeft=sl0-d});
+window.addEventListener("pointerup",e=>{if(!dragging)return;dragging=false;fr.classList.remove("drag");if(!fr.matches(":hover"))release(1500)});
+fr.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+fr.addEventListener("dragstart",e=>e.preventDefault());
+const loop=now=>{const dt=last?Math.min(now-last,100):0;last=now;if(!calm&&!hold&&!dragging&&setW&&now>resumeAt){if(Math.abs(fr.scrollLeft-pos)>2)pos=fr.scrollLeft;pos+=dt*.04;fr.scrollLeft=pos}requestAnimationFrame(loop)};
+requestAnimationFrame(loop);
+let lang="pl";
+try{lang=localStorage.getItem("sw-lang")||((navigator.language||"").startsWith("pl")?"pl":"en")}catch(e){}
+if(!T[lang])lang="pl";
+render(lang);
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>render(b.dataset.l)));
+const step=d=>{const f=fr.querySelector(".frame");resumeAt=performance.now()+2500;if(f)fr.scrollBy({left:d*(f.offsetWidth+12),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+document.getElementById("prev").addEventListener("click",()=>step(-1));
+document.getElementById("next").addEventListener("click",()=>step(1));
+fr.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
+document.getElementById("copy").addEventListener("click",async e=>{const b=e.currentTarget,l=document.documentElement.lang;try{await navigator.clipboard.writeText("stachu.wnek@gmail.com");b.textContent=T[l].copied;setTimeout(()=>b.textContent=T[l].copy,1800)}catch(err){b.textContent="stachu.wnek@gmail.com"}});
+}
+</script>
+</body>
+</html>
