@@ -3,8 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stanisław Wnęk</title>
-<meta name="claude:search" content="One-page portfolio of a freelance camera operator and video editor. Visitors browse a slowly rolling film-strip row of vertical video projects that they can also drag or swipe, read an about section with a wide on-set photo, a credits-style list of experience and services, and find contact details. Dark, cinematic and minimal, with a Polish and English language switch.">
+<title>Stanisław Wnęk – operator kamery i montażysta, Nowy Sącz</title>
+<meta name="claude:search" content="One-page portfolio of a freelance camera operator and video editor. Visitors browse a slowly rolling film-strip row of vertical video projects that they can also drag or swipe, read an about section with a wide on-set photo, a credits-style list of experience and services, and find contact details. Dark, cinematic and minimal, with a softly pulsing red recording dot by the name, with a Polish and English language switch.">
+<meta name="description" content="Stanisław Wnęk – operator kamery, montażysta i realizator live z Nowego Sącza. Relacje z koncertów i festiwali, aftermovie, making-of, podcasty i materiały wideo w formacie pionowym.">
+<link rel="canonical" href="https://stanislawwnek.pl/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/apple-touch-icon.png" type="image/png" sizes="180x180">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Stanisław Wnęk">
+<meta property="og:title" content="Stanisław Wnęk – operator kamery i montażysta">
+<meta property="og:description" content="Relacje z koncertów i festiwali, aftermovie, making-of, podcasty i transmisje na żywo. Portfolio i kontakt.">
+<meta property="og:url" content="https://stanislawwnek.pl/">
+<meta property="og:image" content="https://stanislawwnek.pl/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stanisław Wnęk z kamerą na planie">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="profile:first_name" content="Stanisław">
+<meta property="profile:last_name" content="Wnęk">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Stanisław Wnęk","url":"https://stanislawwnek.pl/","image":"https://stanislawwnek.pl/img/me-onset.jpg","jobTitle":"Operator kamery i montażysta","description":"Operator kamery, montażysta i realizator live. Relacje z koncertów i festiwali, aftermovie, making-of, podcasty i materiały wideo w formacie pionowym.","address":{"@type":"PostalAddress","addressLocality":"Nowy Sącz","addressCountry":"PL"},"knowsLanguage":["pl","en","it"],"knowsAbout":["Operator kamery","Montaż wideo","Realizacja transmisji na żywo","DaVinci Resolve","Final Cut Pro"],"sameAs":["https://www.instagram.com/stachuwnek/"]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -28,7 +51,8 @@ h1,h2,h3{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:75%;font-wei
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:24px;min-height:60px;flex-wrap:wrap}
 .brand{font-family:Archivo,sans-serif;font-stretch:75%;font-weight:800;font-size:20px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--rec);box-shadow:0 0 0 4px color-mix(in srgb,var(--rec) 22%,transparent)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--rec);box-shadow:0 0 0 4px color-mix(in srgb,var(--rec) 22%,transparent);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--rec) 55%,transparent)}70%{box-shadow:0 0 0 7px color-mix(in srgb,var(--rec) 0%,transparent)}100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--rec) 0%,transparent)}}
 .links{display:flex;gap:22px;flex-wrap:wrap}
 .links a{text-decoration:none;color:var(--mute);font-size:15px}
 .links a:hover{color:var(--ink)}
@@ -124,7 +148,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .credits li{grid-template-columns:minmax(0,1fr);gap:2px}
 }
 @media(max-width:480px){.svc,.facts{grid-template-columns:minmax(0,1fr)}.frame{flex-basis:62vw}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame img,.go{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame img,.go{transition:none}.dot{animation:none}}
 </style>
 </head>
 <body>
