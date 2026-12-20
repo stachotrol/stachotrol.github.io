@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stanisław Wnęk – operator kamery i montażysta</title>
-<meta name="claude:search" content="Preview of a one-page portfolio for a freelance camera operator and video editor. Scrolling opens a wide 2.39:1 cinema frame of an on-set photo to the full screen, then slides six vertical video projects sideways past a focus line like clips on an editing timeline. Below sit an about section, services, experience laid out like film end credits, and contact details. Dark, cinematic and minimal, with a Polish and English switch.">
+<meta name="claude:search" content="Preview of a one-page portfolio for a freelance camera operator and video editor. Scrolling opens a wide 2.39:1 cinema frame of a black-and-white photo of the operator with a camera rig to the full screen, then slides six vertical video projects sideways past a focus line like clips on an editing timeline. Below sit an about section, services, experience laid out like film end credits, and contact details. Dark, cinematic and minimal, with a Polish and English switch.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://stanislawwnek.pl/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -61,7 +61,7 @@ em.serif,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter
 .js .hero{height:270svh}
 .hero .pin{display:flex;align-items:center;justify-content:center;min-height:100svh}
 .shot{position:absolute;inset:0;z-index:0}
-.shot img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;max-width:none}
+.shot img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;max-width:none;--m:0%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--m),#000 calc(100% - var(--m)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--m),#000 calc(100% - var(--m)),transparent 100%)}
 .col{position:relative;z-index:2;width:min(58vw,940px);display:flex;flex-direction:column;gap:clamp(16px,2.4vh,28px);padding-top:56px}
 .top{display:flex;flex-direction:column;gap:12px}
 .name{font-family:var(--display);font-weight:800;font-stretch:72%;line-height:.86;letter-spacing:-0.035em;text-transform:uppercase;white-space:nowrap;display:inline-block;font-size:96px}
@@ -204,7 +204,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 <section class="stage hero" id="start" aria-labelledby="h-name">
   <div class="pin">
     <div class="shot" aria-hidden="false">
-      <img src="img/me-onset.jpg" alt="Stanisław Wnęk z kamerą na planie" width="1600" height="900" fetchpriority="high">
+      <img src="img/me-rig.jpg" alt="Stanisław Wnęk z kamerą na stabilizatorze" width="960" height="960" fetchpriority="high">
     </div>
     <div class="col">
       <div class="top">
@@ -443,7 +443,7 @@ const img=shot.querySelector('img');
 const win=hero.querySelector('.win');
 const col=hero.querySelector('.col');
 const tc=document.getElementById('tc'),ar=document.getElementById('ar');
-const NW=1600,NH=900,FX=0.42,FY=0.28;
+const NW=960,NH=960,FX=0.6,FY=0.45;
 let G=null;
 const cover=(x,y,w,h,fy=FY)=>{const k=Math.max(w/NW,h/NH),W=NW*k,H=NH*k;return{x:x+(w-W)*FX,y:y+(h-H)*fy,w:W,h:H}};
 function heroLayout(){
@@ -451,11 +451,14 @@ function heroLayout(){
   // .win sits inside .col; read its box relative to the pin
   const pr=pin.getBoundingClientRect(),wr=win.getBoundingClientRect();
   const w={x:wr.left-pr.left,y:wr.top-pr.top,w:wr.width,h:wr.height};
-  // phones open to a tall frame across the full width, not the whole screen: a landscape still
-  // cropped to a portrait screen would keep only the shirt
-  const th=W/H<0.8?Math.min(H,Math.round(W*1.3)):H;
+  // phones open to the photo's own square across the full width, so neither the lens nor the
+  // face is cropped away
+  const th=W/H<0.8?Math.min(H,Math.round(W*NH/NW)):H;
   const end={x:0,y:Math.round((H-th)/2),w:W,h:th};
-  const full=cover(end.x,end.y,end.w,end.h,0.3), small=cover(w.x,w.y,w.w,w.h,0.08);
+  // the photo's own black ground meets the page's ink, so on wide screens the square still
+  // stands at full height to the right instead of being blown up and cropped to the width
+  const full=W>H?{w:H*NW/NH,h:H,x:(W-H*NW/NH)*0.78,y:0}:cover(end.x,end.y,end.w,end.h,0.45);
+  const small=cover(w.x,w.y,w.w,w.h,0.5);
   img.style.width=full.w+'px';img.style.height=full.h+'px';
   G={W,H,w,end,full,small};hero._dirty=true;
 }
@@ -470,6 +473,8 @@ drive(hero,p=>{
   shot.style.clipPath=`inset(${top}px ${right}px ${bottom}px ${left}px round ${lerp(4,end.h<H?4:0,t)}px)`;
   const s=lerp(small.w/full.w,1,t);
   img.style.transform=`translate3d(${lerp(small.x,full.x,t)}px,${lerp(small.y,full.y,t)}px,0) scale(${s})`;
+  // on wide screens the square's side edges melt into the ink as the frame opens
+  img.style.setProperty('--m',(W>H?t*14:0)+'%');
   const c=easeOut(range(p,0.03,0.3));
   col.style.opacity=String(1-c);
   col.style.transform=`translate3d(0,${-c*8}vh,0)`;
