@@ -118,7 +118,12 @@ html:not(.js) .shot img{position:static;width:100%;height:100%;object-fit:cover}
 html:not(.js) .win,html:not(.js) .readouts{display:none}
 
 /* ---------- 2. reel: six frames pass the focus line ---------- */
-.js .reel-stage{height:600svh}
+.js .reel-stage{height:420svh}
+.reel__nav{display:none;gap:8px}
+.reel__nav button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border:1px solid #3a3b42;border-radius:999px;font-size:16px;transition:border-color .2s var(--out),opacity .2s var(--out)}
+.reel__nav button:hover{border-color:var(--text)}
+.reel__nav button:disabled{opacity:.35;cursor:default}
+.reel__nav button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .reel{display:flex;align-items:center}
 .reel__intro{flex:none;width:31vw;align-self:stretch;justify-content:center;padding-left:var(--pad);padding-right:2.5rem;position:relative;z-index:2;display:flex;flex-direction:column;gap:18px;background:var(--ink)}
 .reel__intro::after{content:"";position:absolute;top:0;bottom:0;left:100%;width:96px;background:linear-gradient(90deg,var(--ink),rgb(7 8 11 / 0));pointer-events:none}
@@ -145,13 +150,17 @@ html:not(.js) .track{overflow-x:auto;padding:0 var(--pad) 24px}
 .card.more .frame p{font-family:var(--display);font-weight:700;font-stretch:80%;font-size:26px;line-height:1.05;color:var(--text)}
 .card.more .frame span{font-size:14px;color:var(--accent)}
 @media(max-width:767px){
-  .js .reel-stage{height:640svh}
-  .reel{flex-direction:column;align-items:stretch;justify-content:center;gap:22px}
-  .reel__intro{width:auto;align-self:auto;padding:64px 16px 0;gap:10px}
+  .js .reel-stage{height:auto}
+  .js .reel-stage .pin{position:relative;height:auto;overflow:visible}
+  .reel{flex-direction:column;align-items:stretch;gap:22px;padding:96px 0 64px}
+  .reel__intro{width:auto;align-self:auto;padding:0 16px;gap:10px}
   .reel__intro::after{display:none}
   .reel__intro p.lead{display:none}
-  .track{padding-left:16px;gap:1.1rem}
-  .card{width:54vw}
+  .reel__row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .reel__nav{display:flex}
+  .track{overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:16px;scrollbar-width:none;padding:0 16px 4px;gap:1rem;will-change:auto;transform:none!important}
+  .track::-webkit-scrollbar{display:none}
+  .card{width:64vw;scroll-snap-align:start}
 }
 
 /* ---------- ordinary sections ---------- */
@@ -269,7 +278,10 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
       <p class="eyebrow" data-t="rEyebrow">Projekty · 2024–2026</p>
       <h2 id="h-work" data-th="rTitle">Wybrane <em>realizacje</em></h2>
       <p class="lead" data-t="rLead">Koncerty, festiwale, teatr i podcast. Kliknij kadr, aby obejrzeć materiał na Instagramie.</p>
-      <p class="count hud" aria-hidden="true"><span><span class="now">01</span> / <span class="tot">07</span></span><span class="bar"><span></span></span></p>
+      <div class="reel__row">
+        <p class="count hud" aria-hidden="true"><span><span class="now">01</span> / <span class="tot">07</span></span><span class="bar"><span></span></span></p>
+        <div class="reel__nav"><button type="button" id="prev" aria-label="Poprzedni">←</button><button type="button" id="next" aria-label="Następny">→</button></div>
+      </div>
     </div>
     <ol class="track" id="track"></ol>
   </div>
@@ -337,7 +349,7 @@ intro:"Tworzę obrazy, które opowiadają historie — od pierwszego kadru po fi
 ctaWork:"Zobacz projekty",ctaContact:"Napisz do mnie",
 say1:"Zdjęcia.",say2:"Montaż.",say3:"Realizacja <em>live</em>.",sayLead:"Koncerty, festiwale, aftermovie, making-of, podcasty i transmisje na żywo — w całej Polsce.",
 rEyebrow:"Projekty · 2024–2026",rTitle:"Wybrane <em>realizacje</em>",rLead:"Koncerty, festiwale, teatr i podcast. Kliknij kadr, aby obejrzeć materiał na Instagramie.",
-moreTxt:"Więcej realizacji na moim Instagramie.",see:"Zobacz ↗",
+moreTxt:"Więcej realizacji na moim Instagramie.",see:"Zobacz ↗",prev:"Poprzedni",next:"Następny",
 aEyebrow:"O mnie",aTitle:"Od asystenta do <em>realizatora</em>",
 aLead:"Zaczynałem jako asystent operatora przy produkcjach teledysków. Dziś realizuję zdjęcia i montaż relacji z koncertów i festiwali, materiałów making-of z planów reklamowych, podcastów oraz transmisji na żywo.",
 aMore:"Specjalizuję się w krótkich formach pionowych: dynamicznych materiałach, które przyciągają uwagę od pierwszej sekundy. Podczas transmisji na żywo odpowiadam również za realizację obrazu.",
@@ -352,7 +364,7 @@ intro:"I create images that tell stories, from the first frame to the final cut,
 ctaWork:"See my work",ctaContact:"Get in touch",
 say1:"Camera.",say2:"Editing.",say3:"Live <em>production</em>.",sayLead:"Concerts, festivals, aftermovies, making-of films, podcasts and live broadcasts — anywhere in Poland.",
 rEyebrow:"Work · 2024–2026",rTitle:"Selected <em>work</em>",rLead:"Concerts, festivals, theatre and a podcast. Select a frame to watch it on Instagram.",
-moreTxt:"More of my work on Instagram.",see:"Watch ↗",
+moreTxt:"More of my work on Instagram.",see:"Watch ↗",prev:"Previous",next:"Next",
 aEyebrow:"About",aTitle:"From assistant to <em>director</em>",
 aLead:"I started as a camera assistant on music video productions. Today I shoot and edit concert and festival coverage, making-of films from commercial shoots, podcasts and live broadcasts.",
 aMore:"I specialise in short-form vertical video: dynamic content that captures attention from the very first second. On live broadcasts I also handle vision mixing.",
@@ -430,6 +442,8 @@ function render(l){
   document.getElementById('svc').innerHTML=S.map((s,i)=>`<li data-reveal style="--i:${i}"><span class="hud n">${pad2(i+1)}</span><h3>${esc(s.t[l])}</h3><p>${esc(s.d[l])}</p></li>`).join('');
   document.getElementById('tools').innerHTML=TOOLS.map(x=>`<span>${esc(x)}</span>`).join('');
   document.getElementById('credits').innerHTML=C.map((c,i)=>`<li data-reveal style="--i:${i%4}"><span class="r">${esc(c.r[l])}</span><span class="p">${esc(c.p[l])}<span class="s">${esc(c.s[l])}</span></span><span class="y">${esc(c.y)}</span></li>`).join('');
+  document.getElementById('prev').setAttribute('aria-label',t.prev);
+  document.getElementById('next').setAttribute('aria-label',t.next);
   document.getElementById('lang-pl').setAttribute('aria-pressed',l==='pl');
   document.getElementById('lang-en').setAttribute('aria-pressed',l==='en');
   try{localStorage.setItem('sw-lang',l)}catch(_){}
@@ -533,43 +547,81 @@ drive(hero,p=>{
 const reelStage=document.getElementById('projekty');
 const bar=reelStage.querySelector('.bar>span'),now=reelStage.querySelector('.now'),tot=reelStage.querySelector('.tot');
 let R=null;
+const phone=matchMedia('(max-width: 767px)');
+/* Same look for both: the frame nearest the focus is full, the rest dim by distance. */
+function paintCards(cards,imgs,focusX,width,drift){
+  const rects=cards.map(c=>c.getBoundingClientRect());
+  let nearest=0,best=Infinity;
+  rects.forEach((r,i)=>{
+    const off=(r.left+r.width/2-focusX)/width;
+    const a=clamp(Math.abs(off)*1.7);
+    cards[i].style.opacity=String(1-a*0.6);
+    cards[i].style.transform=`scale(${1-a*0.08})`;
+    if(imgs[i]){
+      const z=parseFloat(imgs[i].style.getPropertyValue('--z'))||1;
+      imgs[i].style.transform=`translate3d(${drift&&!reduced.matches?off*-50:0}px,0,0) scale(${1.15*z})`;
+    }
+    if(Math.abs(off)<best){best=Math.abs(off);nearest=i}
+  });
+  now.textContent=pad2(nearest+1);
+}
+/* Phones: the strip is an ordinary sideways scroller; the counter and bar follow it. */
+let swipeQueued=false;
+function paintSwipe(){
+  swipeQueued=false;
+  if(!R||!R.mobile)return;
+  const tr=track.getBoundingClientRect();
+  const cw=R.cards[0].offsetWidth;
+  paintCards(R.cards,R.imgs,tr.left+16+cw/2,tr.width,false);
+  const max=track.scrollWidth-track.clientWidth;
+  const k=max>0?track.scrollLeft/max:0;
+  bar.style.transform=`scaleX(${k})`;
+  document.getElementById('prev').disabled=track.scrollLeft<4;
+  document.getElementById('next').disabled=track.scrollLeft>max-4;
+}
+track.addEventListener('scroll',()=>{if(!swipeQueued){swipeQueued=true;requestAnimationFrame(paintSwipe)}},{passive:true});
+// quick repeated taps add up: count from the frame the last tap was heading to
+let goal=null,goalAt=0;
+const step=d=>{
+  const c=track.children[0];if(!c)return;
+  const w=c.offsetWidth+parseFloat(getComputedStyle(track).columnGap||16);
+  const from=goal!==null&&performance.now()-goalAt<700?goal:Math.round(track.scrollLeft/w);
+  goal=clamp(from+d,0,track.children.length-1);goalAt=performance.now();
+  track.scrollTo({left:goal*w,behavior:reduced.matches?'auto':'smooth'});
+};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+phone.addEventListener('change',onReelLayout);
 function onReelLayout(){
   const cards=[...track.children];
   if(!cards.length)return;
-  const mobile=innerWidth<768;
-  const FOCUS=mobile?0.5:0.54;
+  if(phone.matches){
+    track.style.transform='';
+    R={mobile:true,cards,imgs:cards.map(c=>c.querySelector('img'))};
+    tot.textContent=pad2(cards.length);
+    paintSwipe();
+    return;
+  }
+  const FOCUS=0.54;
   const last=cards[cards.length-1];
   const startX=track.offsetLeft;
   const firstC=startX+cards[0].offsetLeft+cards[0].offsetWidth/2;
   const lastC=startX+last.offsetLeft+last.offsetWidth/2;
   // the first frame starts on the focus line, the last one ends on it
   const x0=innerWidth*FOCUS-firstC, x1=innerWidth*FOCUS-lastC;
-  R={cards,imgs:cards.map(c=>c.querySelector('img')),x0,x1,FOCUS};
+  R={mobile:false,cards,imgs:cards.map(c=>c.querySelector('img')),x0,x1,FOCUS};
   tot.textContent=pad2(cards.length);
   reelStage._dirty=true;
 }
 addEventListener('resize',onReelLayout);
 drive(reelStage,p=>{
-  if(!R)return;
+  if(!R||R.mobile)return;
   const {cards,imgs,x0,x1,FOCUS}=R;
   const vw=innerWidth;
   const k=smooth(range(p,0.04,0.94));
   track.style.transform=`translate3d(${lerp(x0,x1,k)}px,0,0)`;
-  const rects=cards.map(c=>c.getBoundingClientRect());
-  let nearest=0,best=Infinity;
-  rects.forEach((r,i)=>{
-    const off=(r.left+r.width/2-vw*FOCUS)/vw;
-    const a=clamp(Math.abs(off)*1.7);
-    cards[i].style.opacity=String(1-a*0.6);
-    cards[i].style.transform=`scale(${1-a*0.08})`;
-    if(imgs[i]&&!reduced.matches){
-      const z=parseFloat(imgs[i].style.getPropertyValue('--z'))||1;
-      imgs[i].style.transform=`translate3d(${off*-50}px,0,0) scale(${1.15*z})`;
-    }
-    if(Math.abs(off)<best){best=Math.abs(off);nearest=i}
-  });
+  paintCards(cards,imgs,vw*FOCUS,vw,true);
   bar.style.transform=`scaleX(${k})`;
-  now.textContent=pad2(nearest+1);
 });
 
 /* ================= reveals ================= */
