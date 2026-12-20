@@ -78,7 +78,7 @@ em.serif,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter
 .js .pin{position:sticky;top:0;height:100svh;overflow:hidden}
 
 /* ---------- 1. hero: the frame opens ---------- */
-.js .hero{height:270svh}
+.js .hero{height:225svh}
 .hero .pin{display:flex;align-items:center;justify-content:center;min-height:100svh}
 .shot{position:absolute;inset:0;z-index:0}
 .shot img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;max-width:none;--m:0%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--m),#000 calc(100% - var(--m)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--m),#000 calc(100% - var(--m)),transparent 100%)}
@@ -93,6 +93,17 @@ em.serif,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter
 .btn:hover{border-color:var(--text)}
 .btn.main{background:var(--text);color:var(--ink);border-color:var(--text)}
 .btn.main:hover{background:#fff}
+.say{position:absolute;z-index:2;left:var(--pad);bottom:clamp(72px,11vh,120px);max-width:min(40vw,520px);display:flex;flex-direction:column;gap:18px;pointer-events:none}
+.say h2{font-family:var(--display);font-weight:700;font-stretch:78%;font-size:clamp(40px,4.6vw,72px);line-height:.95;letter-spacing:-0.03em}
+.say h2 span{display:block}
+.say p{color:#b9b8b3;font-size:clamp(15px,1.1vw,17px);max-width:36ch}
+.js .say .ln{opacity:0}
+html:not(.js) .say{display:none}
+@media(max-width:767px){
+  .say{left:16px;right:16px;bottom:auto;top:calc(84px + 100vw + 20px);max-width:none;gap:10px}
+  .say h2{font-size:clamp(30px,9vw,40px)}
+  .say p{font-size:14px}
+}
 .readouts{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:22px;display:flex;justify-content:space-between;color:#fff;mix-blend-mode:difference;pointer-events:none}
 .readouts .rec{display:flex;align-items:center;gap:8px}
 .readouts .rec i{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.2s steps(2,jump-none) infinite}
@@ -240,6 +251,10 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
         </div>
       </div>
     </div>
+    <div class="say">
+      <h2><span class="ln" data-t="say1">Zdjęcia.</span><span class="ln" data-t="say2">Montaż.</span><span class="ln" data-th="say3">Realizacja <em>live</em>.</span></h2>
+      <p class="ln" data-t="sayLead">Koncerty, festiwale, aftermovie, making-of, podcasty i transmisje na żywo — w całej Polsce.</p>
+    </div>
     <div class="readouts hud" aria-hidden="true">
       <span class="rec"><i></i>REC</span>
       <span><span id="tc">00:00:00:00</span> · <span id="ar">2.39:1</span></span>
@@ -320,6 +335,7 @@ pl:{nWork:"Projekty",nAbout:"O mnie",nServices:"Usługi",nExp:"Doświadczenie",n
 role:"Operator kamery · Montażysta · Realizator",
 intro:"Tworzę obrazy, które opowiadają historie — od pierwszego kadru po finalny montaż, łącząc kreatywne spojrzenie z dbałością o każdy detal.",
 ctaWork:"Zobacz projekty",ctaContact:"Napisz do mnie",
+say1:"Zdjęcia.",say2:"Montaż.",say3:"Realizacja <em>live</em>.",sayLead:"Koncerty, festiwale, aftermovie, making-of, podcasty i transmisje na żywo — w całej Polsce.",
 rEyebrow:"Projekty · 2024–2026",rTitle:"Wybrane <em>realizacje</em>",rLead:"Koncerty, festiwale, teatr i podcast. Kliknij kadr, aby obejrzeć materiał na Instagramie.",
 moreTxt:"Więcej realizacji na moim Instagramie.",see:"Zobacz ↗",
 aEyebrow:"O mnie",aTitle:"Od asystenta do <em>realizatora</em>",
@@ -334,6 +350,7 @@ en:{nWork:"Work",nAbout:"About",nServices:"Services",nExp:"Experience",nContact:
 role:"Camera Operator · Video Editor · Live Director",
 intro:"I create images that tell stories, from the first frame to the final cut, combining a creative eye with care for every detail.",
 ctaWork:"See my work",ctaContact:"Get in touch",
+say1:"Camera.",say2:"Editing.",say3:"Live <em>production</em>.",sayLead:"Concerts, festivals, aftermovies, making-of films, podcasts and live broadcasts — anywhere in Poland.",
 rEyebrow:"Work · 2024–2026",rTitle:"Selected <em>work</em>",rLead:"Concerts, festivals, theatre and a podcast. Select a frame to watch it on Instagram.",
 moreTxt:"More of my work on Instagram.",see:"Watch ↗",
 aEyebrow:"About",aTitle:"From assistant to <em>director</em>",
@@ -453,9 +470,10 @@ function drive(section,fn){
 
 /* ================= 1. hero: the frame opens =================
    0.00–0.05  hold on the opening composition: name, 2.39:1 frame, intro
-   0.03–0.30  the copy lifts away
-   0.05–0.60  the frame opens to the full screen; the picture grows with it
-   0.60–1.00  hold on the full frame, then the next section slides up over the ink   */
+   0.03–0.28  the copy lifts away
+   0.05–0.52  the frame opens to the full screen; the picture grows with it
+   0.46–0.80  the statement lands beside the picture, one line after another
+   0.80–1.00  short hold, then the next section slides up over the ink   */
 const hero=document.getElementById('start');
 const pin=hero.querySelector('.pin');
 const shot=hero.querySelector('.shot');
@@ -463,6 +481,7 @@ const img=shot.querySelector('img');
 const win=hero.querySelector('.win');
 const col=hero.querySelector('.col');
 const tc=document.getElementById('tc'),ar=document.getElementById('ar');
+const sayLines=[...hero.querySelectorAll('.say .ln')];
 const NW=960,NH=960,FX=0.6,FY=0.45;
 let G=null;
 const cover=(x,y,w,h,fy=FY)=>{const k=Math.max(w/NW,h/NH),W=NW*k,H=NH*k;return{x:x+(w-W)*FX,y:y+(h-H)*fy,w:W,h:H}};
@@ -474,7 +493,7 @@ function heroLayout(){
   // phones open to the photo's own square across the full width, so neither the lens nor the
   // face is cropped away
   const th=W/H<0.8?Math.min(H,Math.round(W*NH/NW)):H;
-  const end={x:0,y:Math.round((H-th)/2),w:W,h:th};
+  const end={x:0,y:th<H?Math.min(84,Math.round((H-th)/2)):0,w:W,h:th};
   // the photo's own black ground meets the page's ink, so on wide screens the square still
   // stands at full height to the right instead of being blown up and cropped to the width
   const full=W>H?{w:H*NW/NH,h:H,x:(W-H*NW/NH)*0.78,y:0}:cover(end.x,end.y,end.w,end.h,0.45);
@@ -488,17 +507,22 @@ document.fonts&&document.fonts.ready.then(heroLayout);
 drive(hero,p=>{
   if(!G)return;
   const {W,H,w,end,full,small}=G;
-  const t=smooth(range(p,0.05,0.6));
+  const t=smooth(range(p,0.05,0.52));
   const top=lerp(w.y,end.y,t),left=lerp(w.x,end.x,t),right=lerp(W-w.x-w.w,W-end.x-end.w,t),bottom=lerp(H-w.y-w.h,H-end.y-end.h,t);
   shot.style.clipPath=`inset(${top}px ${right}px ${bottom}px ${left}px round ${lerp(4,end.h<H?4:0,t)}px)`;
   const s=lerp(small.w/full.w,1,t);
   img.style.transform=`translate3d(${lerp(small.x,full.x,t)}px,${lerp(small.y,full.y,t)}px,0) scale(${s})`;
   // on wide screens the square's side edges melt into the ink as the frame opens
   img.style.setProperty('--m',(W>H?t*14:0)+'%');
-  const c=easeOut(range(p,0.03,0.3));
+  const c=easeOut(range(p,0.03,0.28));
   col.style.opacity=String(1-c);
   col.style.transform=`translate3d(0,${-c*8}vh,0)`;
   col.style.visibility=c>=1?'hidden':'visible';
+  sayLines.forEach((el,i)=>{
+    const k=easeOut(range(p,0.46+i*0.06,0.62+i*0.06));
+    el.style.opacity=String(k);
+    el.style.transform=`translate3d(0,${(1-k)*28}px,0)`;
+  });
   const f=Math.floor(p*25*60*1.2);   // timecode at 25 fps across the stage
   tc.textContent=`00:${pad2(f/1500)}:${pad2(f/25%60)}:${pad2(f%25)}`;
   const vw=W-left-right,vh=H-top-bottom;
