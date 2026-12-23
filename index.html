@@ -277,7 +277,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     <div class="reel__intro">
       <p class="eyebrow" data-t="rEyebrow">Projekty · 2024–2026</p>
       <h2 id="h-work" data-th="rTitle">Wybrane <em>realizacje</em></h2>
-      <p class="lead" data-t="rLead">Koncerty, festiwale, teatr i podcast. Kliknij kadr, aby obejrzeć materiał na Instagramie.</p>
+      <p class="lead" data-t="rLead">Koncerty, festiwale i podcast. Kliknij kadr, aby obejrzeć materiał.</p>
       <div class="reel__row">
         <p class="count hud" aria-hidden="true"><span><span class="now">01</span> / <span class="tot">07</span></span><span class="bar"><span></span></span></p>
         <div class="reel__nav"><button type="button" id="prev" aria-label="Poprzedni">←</button><button type="button" id="next" aria-label="Następny">→</button></div>
@@ -348,7 +348,7 @@ role:"Operator kamery · Montażysta · Realizator",
 intro:"Tworzę obrazy, które opowiadają historie — od pierwszego kadru po finalny montaż, łącząc kreatywne spojrzenie z dbałością o każdy detal.",
 ctaWork:"Zobacz projekty",ctaContact:"Napisz do mnie",
 say1:"Zdjęcia.",say2:"Montaż.",say3:"Realizacja <em>live</em>.",sayLead:"Koncerty, festiwale, aftermovie, making-of, podcasty i transmisje na żywo — w całej Polsce.",
-rEyebrow:"Projekty · 2024–2026",rTitle:"Wybrane <em>realizacje</em>",rLead:"Koncerty, festiwale, teatr i podcast. Kliknij kadr, aby obejrzeć materiał na Instagramie.",
+rEyebrow:"Projekty · 2024–2026",rTitle:"Wybrane <em>realizacje</em>",rLead:"Koncerty, festiwale i podcast. Kliknij kadr, aby obejrzeć materiał.",
 moreTxt:"Więcej realizacji na moim Instagramie.",see:"Zobacz ↗",prev:"Poprzedni",next:"Następny",
 aEyebrow:"O mnie",aTitle:"Od asystenta do <em>realizatora</em>",
 aLead:"Zaczynałem jako asystent operatora przy produkcjach teledysków. Dziś realizuję zdjęcia i montaż relacji z koncertów i festiwali, materiałów making-of z planów reklamowych, podcastów oraz transmisji na żywo.",
@@ -363,7 +363,7 @@ role:"Camera Operator · Video Editor · Live Director",
 intro:"I create images that tell stories, from the first frame to the final cut, combining a creative eye with care for every detail.",
 ctaWork:"See my work",ctaContact:"Get in touch",
 say1:"Camera.",say2:"Editing.",say3:"Live <em>production</em>.",sayLead:"Concerts, festivals, aftermovies, making-of films, podcasts and live broadcasts — anywhere in Poland.",
-rEyebrow:"Work · 2024–2026",rTitle:"Selected <em>work</em>",rLead:"Concerts, festivals, theatre and a podcast. Select a frame to watch it on Instagram.",
+rEyebrow:"Work · 2024–2026",rTitle:"Selected <em>work</em>",rLead:"Concerts, festivals and a podcast. Select a frame to watch it.",
 moreTxt:"More of my work on Instagram.",see:"Watch ↗",prev:"Previous",next:"Next",
 aEyebrow:"About",aTitle:"From assistant to <em>director</em>",
 aLead:"I started as a camera assistant on music video productions. Today I shoot and edit concert and festival coverage, making-of films from commercial shoots, podcasts and live broadcasts.",
@@ -378,7 +378,7 @@ const P=[
 {id:"Df0Izd8Nl4q",u:"p",t:{pl:"Koncert Dody, Tauron Arena Kraków",en:"Doda live, Tauron Arena Kraków"},c:{pl:"Relacja z wydarzenia dla CMA AV Event Support",en:"Event coverage for CMA AV Event Support"},r:{pl:"Zdjęcia i montaż",en:"Camera & editing"},y:2026},
 {id:"DeJxCT8sVPN",u:"p",t:{pl:"ZEA Party Events",en:"ZEA Party Events"},c:{pl:"Relacja z wydarzenia muzycznego, Nowy Sącz",en:"Music event coverage, Nowy Sącz"},r:{pl:"Zdjęcia i montaż",en:"Camera & editing"},y:2026},
 {id:"DXpBHL4CBwG",u:"p",t:{pl:"Festiwal FAZA 2026",en:"FAZA Festival 2026"},c:{pl:"Oficjalny aftermovie festiwalu",en:"Official festival aftermovie"},r:{pl:"Zdjęcia i montaż",en:"Camera & editing"},y:2026,z:2.7},
-{id:"De1zsjbsT5n",u:"p",t:{pl:"„Romantyczność. Zgliszcza”",en:"“Romantyczność. Zgliszcza”"},c:{pl:"Premiera monodramu, Teatr Klasyki Polskiej",en:"Stage premiere, Teatr Klasyki Polskiej"},r:{pl:"Montaż",en:"Editing"},y:2026},
+{id:"zse-koncert",href:"https://www.facebook.com/reel/1483958436561302",t:{pl:"Koncert świąteczny ZSE",en:"ZSE Christmas Concert"},c:{pl:"Relacja z koncertu na 100-lecie Zespołu Szkół Ekonomicznych, Nowy Sącz",en:"Concert coverage for the school’s 100th anniversary, Nowy Sącz"},r:{pl:"Zdjęcia i montaż",en:"Camera & editing"},y:2026},
 {id:"DVvVkPRCv1U",u:"reel",t:{pl:"Szczerze w kamperze",en:"Szczerze w kamperze"},c:{pl:"Podcast wideo",en:"Video podcast"},r:{pl:"Zdjęcia i montaż",en:"Camera & editing"},y:2026},
 {id:"DCgsooOOjfQ",u:"p",t:{pl:"Strefa Młodych 2024",en:"Strefa Młodych 2024"},c:{pl:"Relacja z koncertu dla Media Visage, Sosnowiec",en:"Concert coverage for Media Visage, Sosnowiec"},r:{pl:"Współrealizacja: zdjęcia i montaż",en:"Co-production: camera & editing"},y:2024}
 ];
@@ -437,7 +437,7 @@ function render(l){
   document.documentElement.lang=l;
   document.querySelectorAll('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(v)e.textContent=v});
   document.querySelectorAll('[data-th]').forEach(e=>{const v=t[e.dataset.th];if(v)e.innerHTML=v});
-  track.innerHTML=P.map((p,i)=>`<li class="card"><a href="https://www.instagram.com/${p.u}/${p.id}/" target="_blank" rel="noopener" data-umami-event="projekt" data-umami-event-nazwa="${esc(p.t.pl)}"><figure style="margin:0"><div class="frame"><img src="img/${p.id}.jpg" alt="${esc(p.t[l])}" width="540" height="960" loading="${i<3?'eager':'lazy'}" decoding="async" style="--z:${p.z||1}"><span class="go">${t.see}</span></div><figcaption><span class="hud no">${pad2(i+1)}</span><h3>${esc(p.t[l])}</h3><p>${esc(p.c[l])}</p><p class="who">${esc(p.r[l])} · ${p.y}</p></figcaption></figure></a></li>`).join('')
+  track.innerHTML=P.map((p,i)=>`<li class="card"><a href="${p.href||`https://www.instagram.com/${p.u}/${p.id}/`}" target="_blank" rel="noopener" data-umami-event="projekt" data-umami-event-nazwa="${esc(p.t.pl)}"><figure style="margin:0"><div class="frame"><img src="img/${p.id}.jpg" alt="${esc(p.t[l])}" width="540" height="960" loading="${i<3?'eager':'lazy'}" decoding="async" style="--z:${p.z||1}"><span class="go">${t.see}</span></div><figcaption><span class="hud no">${pad2(i+1)}</span><h3>${esc(p.t[l])}</h3><p>${esc(p.c[l])}</p><p class="who">${esc(p.r[l])} · ${p.y}</p></figcaption></figure></a></li>`).join('')
     +`<li class="card more"><a href="https://www.instagram.com/stachuwnek/" target="_blank" rel="noopener" data-umami-event="instagram" data-umami-event-miejsce="projekty"><div class="frame"><span class="hud" style="color:var(--mute)">${pad2(P.length+1)}</span><p>${esc(t.moreTxt)}</p><span>@stachuwnek ↗</span></div></a></li>`;
   document.getElementById('svc').innerHTML=S.map((s,i)=>`<li data-reveal style="--i:${i}"><span class="hud n">${pad2(i+1)}</span><h3>${esc(s.t[l])}</h3><p>${esc(s.d[l])}</p></li>`).join('');
   document.getElementById('tools').innerHTML=TOOLS.map(x=>`<span>${esc(x)}</span>`).join('');
