@@ -27,7 +27,7 @@
 <meta property="profile:last_name" content="Wnęk">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Stanisław Wnęk","url":"https://stanislawwnek.pl/","image":"https://stanislawwnek.pl/img/me-rig.jpg","jobTitle":"Operator kamery i montażysta","description":"Operator kamery, montażysta i realizator live. Relacje z koncertów i festiwali, aftermovie, making-of, podcasty i materiały wideo w formacie pionowym.","areaServed":{"@type":"Country","name":"Polska"},"knowsLanguage":["pl","en","it"],"knowsAbout":["Operator kamery","Montaż wideo","Realizacja transmisji na żywo","DaVinci Resolve","Final Cut Pro"],"sameAs":["https://www.instagram.com/stachuwnek/"]}
+{"@context":"https://schema.org","@type":"Person","name":"Stanisław Wnęk","url":"https://stanislawwnek.pl/","image":"https://stanislawwnek.pl/img/me-field.jpg","jobTitle":"Operator kamery i montażysta","description":"Operator kamery, montażysta i realizator live. Relacje z koncertów i festiwali, aftermovie, making-of, podcasty i materiały wideo w formacie pionowym.","areaServed":{"@type":"Country","name":"Polska"},"knowsLanguage":["pl","en","it"],"knowsAbout":["Operator kamery","Montaż wideo","Realizacja transmisji na żywo","DaVinci Resolve","Final Cut Pro"],"sameAs":["https://www.instagram.com/stachuwnek/"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,7 +81,7 @@ em.serif,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter
 .js .hero{height:225svh}
 .hero .pin{display:flex;align-items:center;justify-content:center;min-height:100svh}
 .shot{position:absolute;inset:0;z-index:0}
-.shot img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;max-width:none;--m:0%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--m),#000 calc(100% - var(--m)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--m),#000 calc(100% - var(--m)),transparent 100%)}
+.shot img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;max-width:none;--m:0%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--m),#000 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--m),#000 100%)}
 .col{position:relative;z-index:2;width:min(58vw,940px);display:flex;flex-direction:column;gap:clamp(16px,2.4vh,28px);padding-top:56px}
 .top{display:flex;flex-direction:column;gap:12px}
 .name{font-family:var(--display);font-weight:800;font-stretch:72%;line-height:.86;letter-spacing:-0.035em;text-transform:uppercase;white-space:nowrap;display:inline-block;font-size:96px}
@@ -104,7 +104,7 @@ html:not(.js) .say{display:none}
   .say h2{font-size:clamp(30px,9vw,40px)}
   .say p{font-size:14px}
 }
-.readouts{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:22px;display:flex;justify-content:space-between;color:#fff;mix-blend-mode:difference;pointer-events:none}
+.readouts{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:22px;display:flex;justify-content:space-between;color:#fff;pointer-events:none}
 .readouts .rec{display:flex;align-items:center;gap:8px}
 .readouts .rec i{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.2s steps(2,jump-none) infinite}
 @media(max-width:767px){
@@ -256,7 +256,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 <section class="stage hero" id="start" aria-labelledby="h-name">
   <div class="pin">
     <div class="shot" aria-hidden="false">
-      <img src="img/me-rig.jpg" alt="Stanisław Wnęk z kamerą na stabilizatorze" width="960" height="960" fetchpriority="high">
+      <img src="img/me-field.jpg" alt="Stanisław Wnęk z kamerą na stabilizatorze" width="960" height="960" fetchpriority="high">
     </div>
     <div class="col">
       <div class="top">
@@ -529,8 +529,8 @@ function heroLayout(){
   const end={x:0,y:th<H?Math.min(84,Math.round((H-th)/2)):0,w:W,h:th};
   // the photo's own black ground meets the page's ink, so on wide screens the square still
   // stands at full height to the right instead of being blown up and cropped to the width
-  const full=W>H?{w:H*NW/NH,h:H,x:(W-H*NW/NH)*0.78,y:0}:cover(end.x,end.y,end.w,end.h,0.45);
-  const small=cover(w.x,w.y,w.w,w.h,0.5);
+  const full=W>H?{w:H*NW/NH,h:H,x:W-H*NW/NH,y:0}:cover(end.x,end.y,end.w,end.h,0.45);
+  const small=cover(w.x,w.y,w.w,w.h,0.15);
   img.style.width=full.w+'px';img.style.height=full.h+'px';
   G={W,H,w,end,full,small,lite};hero._dirty=true;
 }
@@ -553,7 +553,7 @@ drive(hero,p=>{
   const s=lerp(small.w/full.w,1,t);
   img.style.transform=`translate3d(${lerp(small.x,full.x,t)}px,${lerp(small.y,full.y,t)}px,0) scale(${s})`;
   // on wide screens the square's side edges melt into the ink as the frame opens
-  if(!lite)img.style.setProperty('--m',(W>H?t*14:0)+'%');
+  if(!lite)img.style.setProperty('--m',(W>H?t*16:0)+'%');
   const c=easeOut(range(p,0.03,0.28));
   col.style.opacity=String(1-c);
   col.style.transform=`translate3d(0,${-c*8}vh,0)`;
