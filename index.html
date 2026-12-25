@@ -43,12 +43,15 @@ html,body{background:#07080b;color:#ecebe6;margin:0}
   --out:cubic-bezier(0.16,1,0.3,1);
   --pad:max(5vw,16px);
 }
+@media(max-width:767px),(orientation:landscape) and (max-height:520px){:root{--pad:16px}}
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);font-size:16px;line-height:1.55;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit}
+/* two quick taps (the project arrows) must not read as iPhone's double-tap zoom; pinch still works */
+a,button,.reel__row{touch-action:manipulation!important}
 h1,h2,h3,p{margin:0}
 .serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-0.01em}
 em.serif,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-0.01em;color:#f4d9d6}
@@ -80,7 +83,7 @@ em.serif,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter
 /* ---------- 1. hero: the frame opens ---------- */
 .js .hero{height:225svh}
 .hero .pin{display:flex;align-items:center;justify-content:center;min-height:100svh}
-.shot{position:absolute;inset:0;z-index:0}
+.shot{position:absolute;inset:0;z-index:0;will-change:clip-path;transform:translateZ(0)} /* its own layer: Safari otherwise lets the moving photo escape the clip */
 .shot img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;max-width:none;--m:0%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--m),#000 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--m),#000 100%)}
 .col{position:relative;z-index:2;width:min(58vw,940px);display:flex;flex-direction:column;gap:clamp(16px,2.4vh,28px);padding-top:56px}
 .top{display:flex;flex-direction:column;gap:12px}
@@ -111,6 +114,32 @@ html:not(.js) .say{display:none}
   .col{width:calc(100vw - 32px)}
   .bottom{grid-template-columns:1fr}
   .readouts{bottom:16px}
+}
+/* a phone turned sideways: copy on the left, the frame on the right */
+@media(orientation:landscape) and (max-height:520px){
+  .col{width:calc(100vw - 2*var(--pad));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:14px 28px;padding-top:24px}
+  .win{grid-column:2;grid-row:1 / span 2;align-self:center}
+  .top{gap:8px;align-self:end}
+  .bottom{grid-template-columns:1fr;gap:14px;align-self:start}
+  .intro{font-size:14px;line-height:1.4}
+  .btn{padding:9px 16px}
+  .say{left:var(--pad);right:auto;top:auto;bottom:52px;max-width:calc(100vw - 100svh - var(--pad) - 12px);gap:10px}
+  .say h2{font-size:34px}
+  .say p{font-size:14px}
+  .readouts{bottom:14px}
+}
+/* the smallest phones (320px) */
+@media(max-width:340px),(orientation:landscape) and (max-width:600px) and (max-height:520px){
+  .col{gap:12px}
+  .intro{font-size:13px;line-height:1.4}
+  .btn{padding:9px 13px;font-size:13px}
+  .hero .eyebrow{font-size:10px;letter-spacing:.1em}
+}
+@media(max-width:340px) and (max-height:500px){.readouts{display:none}}
+@media(orientation:landscape) and (max-height:340px){
+  .hero .eyebrow{font-size:10px;letter-spacing:.08em}
+  .readouts{display:none}
+  .say{bottom:20px}
 }
 /* Tall screens (phones): the frame opens with transforms only. Two ink panels slide off the photo
    instead of an animated clip-path, and nothing here is masked or blended, so each step costs the
@@ -147,8 +176,8 @@ html:not(.js) .win,html:not(.js) .readouts{display:none}
 .bar>span{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0)}
 .track{display:flex;gap:1.75rem;list-style:none;margin:0;padding:0;will-change:transform;position:relative;z-index:1}
 html:not(.js) .track{overflow-x:auto;padding:0 var(--pad) 24px}
-.card{flex:none;width:clamp(13rem,18.5vw,17.5rem);transform-origin:50% 100%}
-.card a{text-decoration:none;display:block}
+.card{flex:none;width:clamp(13rem,18.5vw,17.5rem)}
+.card a{text-decoration:none;display:block;height:100%;transform-origin:50% 100%}
 .frame{aspect-ratio:9/16;overflow:hidden;border-radius:4px;background:var(--ink2);position:relative}
 .frame img{width:100%;height:100%;object-fit:cover;will-change:transform;transform:scale(calc(1.15 * var(--z,1)))}
 .frame .go{position:absolute;right:10px;top:10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:rgb(7 8 11 / .7);padding:6px 10px;border-radius:999px;opacity:0;transition:opacity .2s var(--out)}
@@ -161,7 +190,7 @@ html:not(.js) .track{overflow-x:auto;padding:0 var(--pad) 24px}
 .card.more .frame{display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:22px;border:1px solid var(--line);background:linear-gradient(180deg,var(--ink) 0%,var(--ink2) 100%)}
 .card.more .frame p{font-family:var(--display);font-weight:700;font-stretch:80%;font-size:26px;line-height:1.05;color:var(--text)}
 .card.more .frame span{font-size:14px;color:var(--accent)}
-@media(max-width:767px){
+@media(max-width:767px),(orientation:landscape) and (max-height:520px){
   .js .reel-stage{height:auto}
   .js .reel-stage .pin{position:relative;height:auto;overflow:visible}
   .reel{flex-direction:column;align-items:stretch;gap:22px;padding:96px 0 64px}
@@ -173,6 +202,10 @@ html:not(.js) .track{overflow-x:auto;padding:0 var(--pad) 24px}
   .track{overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:16px;scrollbar-width:none;padding:0 16px 4px;gap:1rem;will-change:auto;transform:none!important}
   .track::-webkit-scrollbar{display:none}
   .card{width:64vw;scroll-snap-align:start}
+}
+@media(orientation:landscape) and (max-height:520px){
+  .reel{padding:76px 0 48px;gap:16px}
+  .card{width:max(24vw,160px)}
 }
 
 /* ---------- ordinary sections ---------- */
@@ -219,6 +252,10 @@ html:not(.js) .track{overflow-x:auto;padding:0 var(--pad) 24px}
 .copy{all:unset;cursor:pointer;font-size:14px;padding:11px 18px;border-radius:999px;border:1px solid #3a3b42;transition:border-color .2s var(--out)}
 .copy:hover{border-color:var(--text)}
 .copy:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:767px){
+  .crow{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;column-gap:clamp(16px,calc(50vw - 144px),56px)}
+  .crow .copy{justify-self:start}
+}
 .mark-wrap{padding:clamp(72px,12vh,140px) var(--pad) 0;overflow:hidden}
 .wordmark{display:inline-block;white-space:nowrap;font-family:var(--display);font-weight:800;font-stretch:72%;line-height:.8;letter-spacing:-0.035em;text-transform:uppercase;color:#16171c;font-size:120px;transform:translateY(8%)}
 footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px var(--pad) 28px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
@@ -514,6 +551,7 @@ const shot=hero.querySelector('.shot');
 const img=shot.querySelector('img');
 const win=hero.querySelector('.win');
 const col=hero.querySelector('.col');
+const say=hero.querySelector('.say');
 const tc=document.getElementById('tc'),ar=document.getElementById('ar');
 const sayLines=[...hero.querySelectorAll('.say .ln')];
 const NW=960,NH=960,FX=0.6,FY=0.45;
@@ -535,9 +573,20 @@ function heroLayout(){
   // face is cropped away
   const th=lite?Math.min(H,Math.round(W*NH/NW)):H;
   const end={x:0,y:th<H?Math.min(84,Math.round((H-th)/2)):0,w:W,h:th};
+  // the statement stands under the photo; on short screens the photo moves up and gives away its
+  // bottom edge, so the last line never runs into the REC row
+  say.style.top='';
+  let photo=end;
+  if(lite&&W<768){
+    const free=H-52-say.offsetHeight;
+    end.y=clamp(free-20-th,62,84);
+    const sayTop=Math.min(end.y+th+20,free);
+    photo={...end};end.h=Math.min(th,sayTop-16-end.y);
+    say.style.top=sayTop+'px';
+  }
   // the photo's own black ground meets the page's ink, so on wide screens the square still
   // stands at full height to the right instead of being blown up and cropped to the width
-  const full=W>H?{w:H*NW/NH,h:H,x:W-H*NW/NH,y:0}:cover(end.x,end.y,end.w,end.h,0.45);
+  const full=W>H?{w:H*NW/NH,h:H,x:W-H*NW/NH,y:0}:cover(photo.x,photo.y,photo.w,photo.h,0.45);
   const small=cover(w.x,w.y,w.w,w.h,0.15);
   img.style.width=full.w+'px';img.style.height=full.h+'px';
   G={W,H,w,end,full,small,lite};hero._dirty=true;
@@ -547,7 +596,7 @@ heroLayout();
 addEventListener('resize',e=>{if(e.isTrusted&&G&&G.W===pin.clientWidth&&G.H===pin.clientHeight)return;heroLayout()});
 document.fonts&&document.fonts.ready.then(heroLayout);
 // a language switch or a refitted name changes the copy's height, which moves the window
-new ResizeObserver(heroLayout).observe(col);
+{const ro=new ResizeObserver(heroLayout);ro.observe(col);ro.observe(say)}
 drive(hero,p=>{
   if(!G)return;
   const {W,H,w,end,full,small,lite}=G;
@@ -581,7 +630,7 @@ drive(hero,p=>{
 const reelStage=document.getElementById('projekty');
 const bar=reelStage.querySelector('.bar>span'),now=reelStage.querySelector('.now'),tot=reelStage.querySelector('.tot');
 let R=null;
-const phone=matchMedia('(max-width: 767px)');
+const phone=matchMedia('(max-width: 767px), (orientation: landscape) and (max-height: 520px)');
 /* Same look for both: the frame nearest the focus is full, the rest dim by distance. */
 function paintCards(cards,imgs,focusX,width,drift){
   const rects=cards.map(c=>c.getBoundingClientRect());
@@ -590,7 +639,8 @@ function paintCards(cards,imgs,focusX,width,drift){
     const off=(r.left+r.width/2-focusX)/width;
     const a=clamp(Math.abs(off)*1.7);
     cards[i].style.opacity=String(1-a*0.6);
-    cards[i].style.transform=`scale(${1-a*0.08})`;
+    // scale the link, not the card: Safari snaps to the scaled box and would stop 10px off
+    cards[i].firstElementChild.style.transform=`scale(${1-a*0.08})`;
     if(imgs[i]){
       const z=parseFloat(imgs[i].style.getPropertyValue('--z'))||1;
       imgs[i].style.transform=`translate3d(${drift&&!reduced.matches?off*-50:0}px,0,0) scale(${1.15*z})`;
@@ -606,8 +656,12 @@ function paintSwipe(){
   if(!R||!R.mobile)return;
   const tr=track.getBoundingClientRect();
   const cw=R.cards[0].offsetWidth;
-  paintCards(R.cards,R.imgs,tr.left+16+cw/2,tr.width,false);
   const max=track.scrollWidth-track.clientWidth;
+  // the last card cannot reach the left edge, so over the final step the focus moves right to meet it
+  // (sideways, where several cards fit at once, it travels along the whole strip)
+  const from=R.cards[R.cards.length-2].offsetLeft-16;
+  const lastStep=range(track.scrollLeft,from<max?from:0,Math.max(1,max));
+  paintCards(R.cards,R.imgs,tr.left+lerp(16+cw/2,tr.width-16-cw/2,lastStep),tr.width,false);
   const k=max>0?track.scrollLeft/max:0;
   bar.style.transform=`scaleX(${k})`;
   document.getElementById('prev').disabled=track.scrollLeft<4;
@@ -677,7 +731,7 @@ addEventListener('load',onReelLayout);
 const copyBtn=document.getElementById('copy');
 copyBtn.addEventListener('click',async()=>{
   const l=document.documentElement.lang;
-  try{await navigator.clipboard.writeText('stachu.wnek@gmail.com');copyBtn.textContent=T[l].copied;setTimeout(()=>copyBtn.textContent=T[l].copy,1800)}catch(_){location.href='mailto:stachu.wnek@gmail.com'}
+  try{await navigator.clipboard.writeText('stachu.wnek@gmail.com');copyBtn.textContent=T[l].copied;setTimeout(()=>copyBtn.textContent=T[document.documentElement.lang].copy,1800)}catch(_){location.href='mailto:stachu.wnek@gmail.com'}
 });
 })();
 </script>
