@@ -102,7 +102,7 @@ html:not(.js) .say{display:none}
 @media(max-width:767px){
   .say{left:16px;right:16px;bottom:auto;top:calc(84px + 100vw + 20px);max-width:none;gap:10px}
   .say h2{font-size:clamp(30px,9vw,40px)}
-  .say p{font-size:14px}
+  .say p{font-size:14px;max-width:none}
 }
 .readouts{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:22px;display:flex;justify-content:space-between;color:#fff;pointer-events:none}
 .readouts .rec{display:flex;align-items:center;gap:8px}
@@ -481,14 +481,22 @@ fitText(document.getElementById('wordmark'),document.querySelector('.mark-wrap')
 /* ================= one loop for the page ================= */
 const subs=new Set();
 const nav=document.querySelector('.nav');let solid=null;
-const loop=()=>{const s=scrollY>24;if(s!==solid){solid=s;nav.classList.toggle('solid',s)}subs.forEach(f=>f());requestAnimationFrame(loop)};
+const loop=t=>{const s=scrollY>24;if(s!==solid){solid=s;nav.classList.toggle('solid',s)}subs.forEach(f=>f(t));requestAnimationFrame(loop)};
 requestAnimationFrame(loop);
-function drive(section,fn){
-  let last=-1;
-  subs.add(()=>{
+/* While iPhone Safari folds its address bar away it reports the scroll position only every ~120 ms,
+   though frames keep coming at 60 a second. With `ease` on, the section glides between those reports:
+   each new position is reached over the time the last one took to arrive. */
+function drive(section,fn,ease){
+  let last=-1,from=0,to=-1,cur=0,t0=0,dur=16;
+  subs.add(t=>{
     const r=section.getBoundingClientRect(),vh=innerHeight;
     if(r.bottom<0||r.top>vh)return;
-    const p=clamp(-r.top/Math.max(1,r.height-vh));
+    let p=clamp(-r.top/Math.max(1,r.height-vh));
+    if(!ease||!ease()||section._dirty||to<0)cur=from=to=p;
+    else{
+      if(p!==to){dur=Math.min(130,Math.max(t-t0,dur*0.85));from=cur;to=p;t0=t}
+      p=cur=lerp(from,to,Math.min(1,(t-t0+16)/dur));
+    }
     if(Math.abs(p-last)<0.00005&&!section._dirty)return;
     last=p;section._dirty=false;fn(p);
   });
@@ -567,7 +575,7 @@ drive(hero,p=>{
   tc.textContent=`00:${pad2(f/1500)}:${pad2(f/25%60)}:${pad2(f%25)}`;
   const vw=W-left-right,vh=H-top-bottom;
   ar.textContent=(vw/vh).toFixed(2)+':1';
-});
+},()=>G&&G.lite);
 
 /* ================= 2. reel: frames pass the focus line ================= */
 const reelStage=document.getElementById('projekty');
