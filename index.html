@@ -112,6 +112,18 @@ html:not(.js) .say{display:none}
   .bottom{grid-template-columns:1fr}
   .readouts{bottom:16px}
 }
+/* Tall screens (phones): the frame opens with transforms only. Two ink panels slide off the photo
+   instead of an animated clip-path, and nothing here is masked or blended, so each step costs the
+   phone almost nothing. */
+.shade{display:none}
+.lite .shade{display:block;position:absolute;left:0;top:0;width:100%;height:100%;background:var(--ink);will-change:transform}
+.lite .shot img{-webkit-mask-image:none;mask-image:none}
+.lite .col,.lite .say .ln{will-change:transform,opacity}
+.lite .readouts{mix-blend-mode:normal;contain:layout style;transform:translateZ(0)}
+@media(pointer:coarse){
+  .nav,.nav.solid{-webkit-backdrop-filter:none;backdrop-filter:none;padding-block:16px;transition:background .3s var(--out),border-color .3s var(--out)}
+  .nav.solid{background:rgb(7 8 11 / .94)}
+}
 /* without script: a plain hero with the photo below the copy */
 html:not(.js) .shot{position:relative;height:60vh}
 html:not(.js) .shot img{position:static;width:100%;height:100%;object-fit:cover}
@@ -499,35 +511,49 @@ const sayLines=[...hero.querySelectorAll('.say .ln')];
 const NW=960,NH=960,FX=0.6,FY=0.45;
 let G=null;
 const cover=(x,y,w,h,fy=FY)=>{const k=Math.max(w/NW,h/NH),W=NW*k,H=NH*k;return{x:x+(w-W)*FX,y:y+(h-H)*fy,w:W,h:H}};
+const shades=['a','b'].map(()=>{const d=document.createElement('div');d.className='shade';shot.append(d);return d});
 function heroLayout(){
   const W=pin.clientWidth,H=pin.clientHeight;
+  // measure the window where it rests, not where the scroll has carried the copy
+  const moved=col.style.transform;col.style.transform='none';
   // .win sits inside .col; read its box relative to the pin
   const pr=pin.getBoundingClientRect(),wr=win.getBoundingClientRect();
   const w={x:wr.left-pr.left,y:wr.top-pr.top,w:wr.width,h:wr.height};
+  col.style.transform=moved;
+  const lite=W/H<0.8;
+  hero.classList.toggle('lite',lite);
+  shot.style.clipPath='';
   // phones open to the photo's own square across the full width, so neither the lens nor the
   // face is cropped away
-  const th=W/H<0.8?Math.min(H,Math.round(W*NH/NW)):H;
+  const th=lite?Math.min(H,Math.round(W*NH/NW)):H;
   const end={x:0,y:th<H?Math.min(84,Math.round((H-th)/2)):0,w:W,h:th};
   // the photo's own black ground meets the page's ink, so on wide screens the square still
   // stands at full height to the right instead of being blown up and cropped to the width
   const full=W>H?{w:H*NW/NH,h:H,x:(W-H*NW/NH)*0.78,y:0}:cover(end.x,end.y,end.w,end.h,0.45);
   const small=cover(w.x,w.y,w.w,w.h,0.5);
   img.style.width=full.w+'px';img.style.height=full.h+'px';
-  G={W,H,w,end,full,small};hero._dirty=true;
+  G={W,H,w,end,full,small,lite};hero._dirty=true;
 }
 heroLayout();
-addEventListener('resize',heroLayout);
+// phones fire resize while the address bar folds away; the pin (svh) keeps its size, so skip those
+addEventListener('resize',e=>{if(e.isTrusted&&G&&G.W===pin.clientWidth&&G.H===pin.clientHeight)return;heroLayout()});
 document.fonts&&document.fonts.ready.then(heroLayout);
+// a language switch or a refitted name changes the copy's height, which moves the window
+new ResizeObserver(heroLayout).observe(col);
 drive(hero,p=>{
   if(!G)return;
-  const {W,H,w,end,full,small}=G;
+  const {W,H,w,end,full,small,lite}=G;
   const t=smooth(range(p,0.05,0.52));
   const top=lerp(w.y,end.y,t),left=lerp(w.x,end.x,t),right=lerp(W-w.x-w.w,W-end.x-end.w,t),bottom=lerp(H-w.y-w.h,H-end.y-end.h,t);
-  shot.style.clipPath=`inset(${top}px ${right}px ${bottom}px ${left}px round ${lerp(4,end.h<H?4:0,t)}px)`;
+  if(lite){
+    // the square photo is exactly as wide as the window at every step, so only top and bottom need covering
+    shades[0].style.transform=`translate3d(0,${top-H}px,0)`;
+    shades[1].style.transform=`translate3d(0,${H-bottom}px,0)`;
+  }else shot.style.clipPath=`inset(${top}px ${right}px ${bottom}px ${left}px round ${lerp(4,end.h<H?4:0,t)}px)`;
   const s=lerp(small.w/full.w,1,t);
   img.style.transform=`translate3d(${lerp(small.x,full.x,t)}px,${lerp(small.y,full.y,t)}px,0) scale(${s})`;
   // on wide screens the square's side edges melt into the ink as the frame opens
-  img.style.setProperty('--m',(W>H?t*14:0)+'%');
+  if(!lite)img.style.setProperty('--m',(W>H?t*14:0)+'%');
   const c=easeOut(range(p,0.03,0.28));
   col.style.opacity=String(1-c);
   col.style.transform=`translate3d(0,${-c*8}vh,0)`;
