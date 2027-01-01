@@ -182,6 +182,7 @@ html:not(.js) .track{overflow-x:auto;padding:0 var(--pad) 24px}
 .frame img{width:100%;height:100%;object-fit:cover;will-change:transform;transform:scale(calc(1.15 * var(--z,1)))}
 .frame .go{position:absolute;right:10px;top:10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:rgb(7 8 11 / .7);padding:6px 10px;border-radius:999px;opacity:0;transition:opacity .2s var(--out)}
 .card a:hover .go,.card a:focus-visible .go{opacity:1}
+@media(hover:none){.frame .go{opacity:1}}
 .card figcaption{padding-top:14px;display:flex;flex-direction:column;gap:3px}
 .card .no{color:var(--accent)}
 .card h3{font-family:var(--display);font-weight:700;font-stretch:82%;font-size:19px;line-height:1.15;letter-spacing:-0.01em}
@@ -264,7 +265,48 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 .js [data-reveal]{opacity:0;transform:translate3d(0,24px,0);transition:opacity .8s var(--out),transform .8s var(--out);transition-delay:calc(var(--i,0) * 70ms)}
 .js [data-reveal].is-in{opacity:1;transform:none}
 
+/* ---------- player: the projects open here, on the page ---------- */
+.player{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;background:var(--ink);color:var(--text);overflow:hidden}
+.player::backdrop{background:var(--ink)}
+.player[open]{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,26vw,360px);animation:pl-in .35s var(--out)}
+@keyframes pl-in{from{opacity:0}}
+.player .scr{min-width:0;min-height:0;display:grid;place-items:center;padding:28px 0 28px var(--pad)}
+.player video{display:block;max-width:100%;max-height:calc(100dvh - 56px);aspect-ratio:var(--ar,9/16);height:calc(100dvh - 56px);width:auto;background:#000;border-radius:4px;object-fit:contain}
+.player.wide video{width:100%;height:auto}
+.player .txt{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:28px var(--pad) 32px 40px}
+.player .no{color:var(--accent)}
+.player h2{font-family:var(--display);font-weight:700;font-stretch:80%;letter-spacing:-0.01em;font-size:clamp(26px,2.3vw,36px);line-height:1.05;text-wrap:balance}
+.player video:focus-visible{outline:none} /* its own controls show the focus */
+.player .txt p{font-size:15px;color:#a9a8a3}
+.player .txt .who{color:var(--mute);font-size:13px}
+.player .src{align-self:flex-start;margin-top:10px;font-size:14px;color:var(--text);text-underline-offset:4px;text-decoration-color:#55565c}
+.player .ctl{display:flex;gap:8px;margin-top:22px}
+.player .ctl button,.player .x{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border:1px solid #3a3b42;border-radius:999px;font-size:16px;transition:border-color .2s var(--out)}
+.player .ctl button:hover,.player .x:hover{border-color:var(--text)}
+.player .ctl button:focus-visible,.player .x:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.player .x{position:absolute;top:max(16px,env(safe-area-inset-top));right:var(--pad);font-size:20px}
+html.playing{overflow:hidden}
+@media(max-width:767px) and (orientation:portrait){
+  .player[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  .player .scr{padding:72px var(--pad) 0;container-type:size}
+  .player video{height:auto;width:auto;max-width:100%;max-height:100%;height:100cqh}
+  .player.wide video{width:100%;height:auto}
+  .player .txt{position:relative;padding:14px var(--pad) max(18px,env(safe-area-inset-bottom));gap:3px}
+  .player h2{font-size:22px;padding-right:104px}
+  .player .txt p{font-size:13px;padding-right:104px}
+  .player .src{margin-top:6px;font-size:13px}
+  .player .ctl{position:absolute;right:var(--pad);bottom:max(18px,env(safe-area-inset-bottom));margin:0}
+}
+@media(orientation:landscape) and (max-height:520px){
+  .player[open]{grid-template-columns:minmax(0,1fr) 220px}
+  .player .scr{padding:10px 0 10px var(--pad)}
+  .player video{height:calc(100dvh - 20px);max-height:calc(100dvh - 20px)}
+  .player .txt{padding:10px var(--pad) 14px 20px;gap:3px}
+  .player h2{font-size:19px}.player .txt p{font-size:12px}
+  .player .src{margin-top:4px;font-size:13px}.player .ctl{margin-top:8px}
+}
 @media(prefers-reduced-motion:reduce){
+  .player[open]{animation:none}
   html{scroll-behavior:auto}
   .dot,.readouts .rec i{animation:none}
   .js [data-reveal]{opacity:1;transform:none;transition:none}
@@ -386,6 +428,20 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 <div class="mark-wrap" aria-hidden="true"><span class="wordmark" id="wordmark">Stanisław Wnęk</span></div>
 </main>
 
+<!-- PLAYER -->
+<dialog class="player" id="player" aria-labelledby="pl-t">
+  <div class="scr"><video id="pl-v" controls playsinline preload="metadata"></video></div>
+  <div class="txt">
+    <span class="hud no" id="pl-n"></span>
+    <h2 id="pl-t"></h2>
+    <p id="pl-c"></p>
+    <p class="who" id="pl-r"></p>
+    <a class="src" id="pl-a" target="_blank" rel="noopener"></a>
+    <div class="ctl"><button type="button" id="pl-prev">←</button><button type="button" id="pl-next">→</button></div>
+  </div>
+  <button type="button" class="x" id="pl-x">×</button>
+</dialog>
+
 <footer><span>© 2026 Stanisław Wnęk</span><span data-t="foot">Operator kamery i montażysta</span></footer>
 
 <script>
@@ -398,7 +454,7 @@ intro:"Filmuję i montuję koncerty, festiwale i podcasty. Pracuję też przy te
 ctaWork:"Zobacz projekty",ctaContact:"Napisz do mnie",
 say1:"Zdjęcia.",say2:"Montaż.",say3:"Realizacja <em>live</em>.",sayLead:"Aftermovie, making-of, podcasty i relacje z wydarzeń w całej Polsce.",
 rEyebrow:"Projekty · 2024–2026",rTitle:"Wybrane <em>realizacje</em>",rLead:"Koncerty, festiwale, teatr i podcast. Kliknij kadr, żeby obejrzeć film.",
-moreTxt:"Więcej moich filmów jest na Instagramie.",see:"Zobacz ↗",prev:"Poprzedni",next:"Następny",
+moreTxt:"Więcej moich filmów jest na Instagramie.",see:"Obejrzyj",close:"Zamknij",on:"Zobacz na",ig:"Instagramie",fb:"Facebooku",prev:"Poprzedni",next:"Następny",
 aEyebrow:"O mnie",aTitle:"Od asystenta do <em>realizatora</em>",
 aLead:"Zaczynałem jako asystent operatora na planach teledysków. Dziś sam filmuję i montuję: relacje z koncertów i festiwali, making-of z planów reklamowych i podcasty. Pracuję też przy transmisjach na żywo.",
 aMore:"Specjalizuję się w krótkich, dynamicznych filmach pionowych. Podczas transmisji odpowiadam również za realizację obrazu.",
@@ -413,7 +469,7 @@ intro:"I film and edit concerts, festivals and podcasts. I also work on music vi
 ctaWork:"See my work",ctaContact:"Get in touch",
 say1:"Camera.",say2:"Editing.",say3:"Live <em>production</em>.",sayLead:"Aftermovies, behind-the-scenes films, podcasts and event videos across Poland.",
 rEyebrow:"Work · 2024–2026",rTitle:"Selected <em>work</em>",rLead:"Concerts, festivals, theatre and a podcast. Pick a project to watch.",
-moreTxt:"There’s more of my work on Instagram.",see:"Watch ↗",prev:"Previous",next:"Next",
+moreTxt:"There’s more of my work on Instagram.",see:"Watch",close:"Close",on:"View on",ig:"Instagram",fb:"Facebook",prev:"Previous",next:"Next",
 aEyebrow:"About",aTitle:"From camera assistant to <em>live director</em>",
 aLead:"I started out as a camera assistant on music video shoots. Now I film and edit my own work: concert and festival videos, behind-the-scenes films from commercial shoots, and podcasts. I also work on live broadcasts.",
 aMore:"I specialise in short, fast-paced vertical videos. On live broadcasts I do the vision mixing too.",
@@ -489,7 +545,7 @@ function render(l){
   document.documentElement.lang=l;
   document.querySelectorAll('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(v)e.textContent=v});
   document.querySelectorAll('[data-th]').forEach(e=>{const v=t[e.dataset.th];if(v)e.innerHTML=v});
-  track.innerHTML=P.map((p,i)=>`<li class="card"><a href="${p.href||`https://www.instagram.com/${p.u}/${p.id}/`}" target="_blank" rel="noopener" data-umami-event="projekt" data-umami-event-nazwa="${esc(p.t.pl)}"><figure style="margin:0"><div class="frame"><img src="img/${p.id}.jpg" alt="${esc(p.t[l])}" width="540" height="960" loading="${i<3?'eager':'lazy'}" decoding="async" style="--z:${p.z||1}"><span class="go">${t.see}</span></div><figcaption><span class="hud no">${pad2(i+1)}</span><h3>${esc(p.t[l])}</h3><p>${esc(p.c[l])}</p><p class="who">${esc(p.r[l])} · ${p.y}</p></figcaption></figure></a></li>`).join('')
+  track.innerHTML=P.map((p,i)=>`<li class="card"><a data-film="${i}" href="${p.href||`https://www.instagram.com/${p.u}/${p.id}/`}" target="_blank" rel="noopener" data-umami-event="projekt" data-umami-event-nazwa="${esc(p.t.pl)}"><figure style="margin:0"><div class="frame"><img src="img/${p.id}.jpg" alt="${esc(p.t[l])}" width="540" height="960" loading="${i<3?'eager':'lazy'}" decoding="async" style="--z:${p.z||1}"><span class="go">${t.see}</span></div><figcaption><span class="hud no">${pad2(i+1)}</span><h3>${esc(p.t[l])}</h3><p>${esc(p.c[l])}</p><p class="who">${esc(p.r[l])} · ${p.y}</p></figcaption></figure></a></li>`).join('')
     +`<li class="card more"><a href="https://www.instagram.com/stachuwnek/" target="_blank" rel="noopener" data-umami-event="instagram" data-umami-event-miejsce="projekty"><div class="frame"><span class="hud" style="color:var(--mute)">${pad2(P.length+1)}</span><p>${esc(t.moreTxt)}</p><span>@stachuwnek ↗</span></div></a></li>`;
   document.getElementById('svc').innerHTML=S.map((s,i)=>`<li data-reveal style="--i:${i}"><span class="hud n">${pad2(i+1)}</span><h3>${esc(s.t[l])}</h3><p>${esc(s.d[l])}</p></li>`).join('');
   document.getElementById('tools').innerHTML=TOOLS.map(x=>`<span>${esc(x)}</span>`).join('');
@@ -714,6 +770,46 @@ drive(reelStage,p=>{
   paintCards(cards,imgs,vw*FOCUS,vw,true);
   bar.style.transform=`scaleX(${k})`;
 });
+
+/* ================= player ================= */
+{
+  const $=id=>document.getElementById(id),dlg=$('player'),v=$('pl-v');
+  const WIDE=new Set(['DXpBHL4CBwG']);
+  let cur=0,from=null;
+  const show=i=>{
+    cur=(i+P.length)%P.length;
+    const p=P[cur],l=document.documentElement.lang,t=T[l],wide=WIDE.has(p.id);
+    dlg.classList.toggle('wide',wide);
+    v.style.setProperty('--ar',wide?'16/9':'9/16');
+    v.poster=`film/${p.id}.jpg`;v.src=`film/${p.id}.mp4`;
+    $('pl-n').textContent=`${pad2(cur+1)} / ${pad2(P.length)}`;
+    $('pl-t').textContent=p.t[l];$('pl-c').textContent=p.c[l];$('pl-r').textContent=`${p.r[l]} · ${p.y}`;
+    $('pl-a').href=p.href||`https://www.instagram.com/${p.u}/${p.id}/`;
+    $('pl-a').textContent=`${t.on} ${p.href?t.fb:t.ig} ↗`;
+    $('pl-prev').setAttribute('aria-label',t.prev);$('pl-next').setAttribute('aria-label',t.next);$('pl-x').setAttribute('aria-label',t.close);
+    v.play().catch(()=>{});   // a browser that refuses sound without a tap still shows the controls
+  };
+  track.addEventListener('click',e=>{
+    const a=e.target.closest('a[data-film]');
+    if(!a||!dlg.showModal||e.metaKey||e.ctrlKey||e.shiftKey)return;   // new-tab clicks keep the plain link
+    e.preventDefault();from=+a.dataset.film;
+    dlg.showModal();document.documentElement.classList.add('playing');
+    history.pushState({film:1},'');   // the phone's Back closes the player, not the page
+    show(from);v.focus({preventScroll:true});
+  });
+  const shut=()=>{if(dlg.open)dlg.close()};
+  dlg.addEventListener('close',()=>{
+    v.pause();v.removeAttribute('src');v.load();
+    document.documentElement.classList.remove('playing');
+    if(history.state&&history.state.film)history.back();
+    const a=track.querySelector(`a[data-film="${from}"]`);if(a)a.focus({preventScroll:true});
+  });
+  addEventListener('popstate',shut);
+  $('pl-x').addEventListener('click',shut);
+  $('pl-prev').addEventListener('click',()=>show(cur-1));
+  $('pl-next').addEventListener('click',()=>show(cur+1));
+  dlg.addEventListener('click',e=>{if(e.target.classList.contains('scr'))shut()});
+}
 
 /* ================= reveals ================= */
 let io=null;
